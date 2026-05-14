@@ -1,0 +1,2913 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coachability Marketing Project Plan</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F7F6F2">
+  <!-- Firebase SDKs (compat v10) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+  <style>
+    * {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%231B4F7A' stroke-width='1.5'/%3E%3Ccircle cx='7' cy='7' r='2' fill='%231B4F7A'/%3E%3C/svg%3E") 7 7, auto;
+    }
+    a, button, [onclick], label, select, input[type=checkbox], input[type=radio],
+    .view-tab, .filter-chip, .task-check, .subtask-check, .color-swatch,
+    .team-item, .dash-recent-item, .kanban-card, .week-task-chip, .wk-add,
+    .kanban-add, .mini-cal-day, .proj-item, .tbl-btn, .task-action-btn,
+    .team-act-btn, .sync-btn, .add-task-top-btn, .add-task-btn, .status-badge {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='7' cy='7' r='6' fill='%231B4F7A' opacity='0.12'/%3E%3Ccircle cx='7' cy='7' r='2.5' fill='%231B4F7A'/%3E%3C/svg%3E") 7 7, pointer;
+    }
+    body.dark * {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%23E8E6E0' stroke-width='1.5'/%3E%3Ccircle cx='7' cy='7' r='2' fill='%23E8E6E0'/%3E%3C/svg%3E") 7 7, auto;
+    }
+    body.dark a, body.dark button, body.dark [onclick], body.dark label,
+    body.dark select, body.dark input[type=checkbox], body.dark input[type=radio],
+    body.dark .view-tab, body.dark .filter-chip, body.dark .task-check,
+    body.dark .subtask-check, body.dark .color-swatch, body.dark .team-item,
+    body.dark .dash-recent-item, body.dark .kanban-card, body.dark .week-task-chip,
+    body.dark .wk-add, body.dark .kanban-add, body.dark .mini-cal-day,
+    body.dark .proj-item, body.dark .tbl-btn, body.dark .task-action-btn,
+    body.dark .team-act-btn, body.dark .sync-btn, body.dark .add-task-top-btn,
+    body.dark .add-task-btn, body.dark .status-badge {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='7' cy='7' r='6' fill='%23E8E6E0' opacity='0.18'/%3E%3Ccircle cx='7' cy='7' r='2.5' fill='%23E8E6E0'/%3E%3C/svg%3E") 7 7, pointer;
+    }
+    /* Restore native text cursor inside text fields */
+    input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=color]),
+    textarea, [contenteditable="true"],
+    body.dark input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=color]),
+    body.dark textarea, body.dark [contenteditable="true"] {
+      cursor: text !important;
+    }
+    input[type=date], input[type=number], select,
+    body.dark input[type=date], body.dark input[type=number], body.dark select {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='7' cy='7' r='6' fill='%231B4F7A' opacity='0.12'/%3E%3Ccircle cx='7' cy='7' r='2.5' fill='%231B4F7A'/%3E%3C/svg%3E") 7 7, pointer !important;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#F7F6F2; --bg2:#FFFFFF; --bg3:#F0EEE9;
+      --surface:#FFFFFF; --surface2:#FAFAF7;
+      --border:#E5E2D8; --border2:#CCC9BC; --border3:#B5B2A4;
+      --text:#1C1B18; --text2:#4A4844; --muted:#9A9590;
+      --accent:#1B4F7A; --accent2:#15396E; --accent-light:#EBF2F8;
+      --gold:#B8832A; --gold-light:#FBF5E8;
+      --high:#C4303F; --med:#C4761A; --low:#1E8C4F;
+      --high-bg:rgba(196,48,63,0.12); --med-bg:rgba(196,118,26,0.12); --low-bg:rgba(30,140,79,0.12);
+      --sidebar-w:260px;
+      --s-todo:#2C5FC4; --s-inprogress:#C4761A; --s-inreview:#0E9B8A; --s-pending:#7B3FAA;
+      --s-blocked:#C4303F; --s-completed:#1E8C4F; --s-archived:#7A7570;
+      --s-todo-bg:rgba(44,95,196,0.10); --s-inprogress-bg:rgba(196,118,26,0.10);
+      --s-inreview-bg:rgba(14,155,138,0.12); --s-pending-bg:rgba(123,63,170,0.10);
+      --s-blocked-bg:rgba(196,48,63,0.10);
+      --s-completed-bg:rgba(30,140,79,0.10); --s-archived-bg:rgba(122,117,112,0.10);
+      --dot-color:rgba(27,79,122,0.22);
+      --bg-gradient:linear-gradient(135deg,#DCE9F5 0%,#F7F6F2 40%,#EDE8DF 100%);
+    }
+    body.dark {
+      --bg:#13161D; --bg2:#191C26; --bg3:#1E2130;
+      --surface:#1E2230; --surface2:#191C27;
+      --border:#2A2F3E; --border2:#353B4F; --border3:#424960;
+      --text:#E8E6E0; --text2:#B0ACAA; --muted:#6B6F80;
+      --accent:#4A8FC4; --accent2:#3A7AB5; --accent-light:rgba(74,143,196,0.13);
+      --gold:#D4A04A; --gold-light:rgba(212,160,74,0.10);
+      --high:#E05565; --med:#E08A30; --low:#3DBF70;
+      --high-bg:rgba(224,85,101,0.18); --med-bg:rgba(224,138,48,0.18); --low-bg:rgba(61,191,112,0.18);
+      --s-todo:#5B83D4; --s-inprogress:#D4903A; --s-inreview:#1ABFAA; --s-pending:#9B65CC;
+      --s-blocked:#E05565; --s-completed:#3DBF70; --s-archived:#888090;
+      --s-todo-bg:rgba(91,131,212,0.18); --s-inprogress-bg:rgba(212,144,58,0.18);
+      --s-inreview-bg:rgba(26,191,170,0.15);
+      --s-pending-bg:rgba(155,101,204,0.18); --s-blocked-bg:rgba(224,85,101,0.18);
+      --s-completed-bg:rgba(61,191,112,0.18); --s-archived-bg:rgba(136,128,144,0.18);
+      --dot-color:rgba(74,143,196,0.22);
+      --bg-gradient:linear-gradient(135deg,#0C1628 0%,#13161D 45%,#1A1030 100%);
+      --muted:#8A8F9E;
+    }
+    body.dark { -webkit-font-smoothing:antialiased; }
+    html { scroll-behavior:smooth; }
+    *, *::before, *::after {
+      transition: background-color .30s ease, background .30s ease,
+        color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    button, a, .view-tab, .status-badge, .kanban-card, .dash-card,
+    .dash-recent-item, .task-card, .team-item, .week-task-chip {
+      transition: background-color .30s ease, background .30s ease,
+        color .25s ease, border-color .20s ease, box-shadow .20s ease,
+        transform .15s ease, opacity .15s ease;
+    }
+    body {
+      background:var(--bg-gradient); background-attachment:fixed;
+      color:var(--text); position:relative;
+      font-family:'Segoe UI',Inter,system-ui,-apple-system,sans-serif;
+      min-height:100vh; overflow-x:hidden; font-size:14px;
+      line-height:1.55; -webkit-font-smoothing:antialiased;
+    }
+    body::before {
+      content:''; position:fixed; inset:0;
+      background-image:radial-gradient(circle,var(--dot-color) 1px,transparent 1px);
+      background-size:22px 22px; z-index:0; pointer-events:none;
+    }
+    .page-layout, .topbar, .filter-bar { position:relative; z-index:1; }
+    .topbar {
+      position:sticky; top:0; z-index:100;
+      background:var(--surface); border-bottom:1px solid var(--border);
+      display:flex; align-items:center; gap:14px;
+      padding:0 22px; height:56px; box-shadow:0 1px 0 var(--border);
+    }
+    .topbar-brand {
+      font-size:12px; font-weight:800; letter-spacing:.04em;
+      color:var(--accent); white-space:nowrap; flex-shrink:1; min-width:0;
+      overflow:hidden; text-overflow:ellipsis;
+    }
+    .topbar-brand .brand-short { display:none; }
+    .topbar-divider { width:1px; height:18px; background:var(--border2); flex-shrink:0; }
+    .week-nav { display:flex; align-items:center; gap:5px; }
+    .week-nav button {
+      background:var(--bg3); border:1px solid var(--border);
+      color:var(--text2); border-radius:6px; width:28px; height:28px; font-size:14px;
+    }
+    .week-nav button:hover { background:var(--accent-light); border-color:var(--accent); color:var(--accent); }
+    #weekLabel { font-size:12px; color:var(--muted); white-space:nowrap; min-width:150px; text-align:center; font-weight:600; }
+    .topbar-right { margin-left:auto; display:flex; align-items:center; gap:8px; }
+    .view-tabs { display:flex; gap:2px; }
+    .view-tab {
+      padding:5px 13px; border-radius:6px; border:1px solid transparent;
+      background:transparent; color:var(--muted); font-size:12px; font-weight:600;
+      transition:all .15s; white-space:nowrap;
+    }
+    .view-tab:hover { color:var(--accent); background:var(--accent-light); }
+    .view-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+    .add-task-top-btn {
+      background:var(--accent); border:none; color:#fff; border-radius:7px;
+      padding:6px 14px; font-size:12px; font-weight:600; white-space:nowrap;
+    }
+    .add-task-top-btn:hover { background:var(--accent2); transform:translateY(-1px); }
+    .export-wrap { position:relative; }
+    .sync-btn {
+      background:var(--bg3); border:1px solid var(--border);
+      color:var(--text2); border-radius:6px; padding:5px 11px; font-size:12px; white-space:nowrap;
+    }
+    .sync-btn:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-light); }
+    .fb-conn-dot { width:8px; height:8px; border-radius:50%; background:var(--border2); flex-shrink:0; transition:background .4s; display:inline-block; }
+    .fb-conn-dot.connected { background:#4ade80; }
+    .fb-conn-dot.local { background:var(--gold); }
+    .export-menu {
+      display:none; position:absolute; right:0; top:calc(100% + 6px);
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:10px; padding:5px; min-width:170px;
+      z-index:200; box-shadow:0 8px 24px rgba(27,79,122,0.10); animation:modalIn .15s ease;
+    }
+    .export-menu.open { display:block; }
+    .export-menu button {
+      display:block; width:100%; background:none; border:none;
+      color:var(--text2); font-size:12px; padding:8px 12px; text-align:left;
+      border-radius:6px; font-family:inherit;
+    }
+    .export-menu button:hover { background:var(--accent-light); color:var(--accent); }
+    .page-layout { display:flex; position:relative; z-index:1; min-height:calc(100vh - 56px); }
+    .sidebar {
+      width:var(--sidebar-w); flex-shrink:0; border-right:1px solid var(--border);
+      padding:16px 12px; position:sticky; top:56px;
+      height:calc(100vh - 56px); overflow-y:auto;
+      background:var(--surface2); display:flex; flex-direction:column; gap:20px;
+    }
+    .sidebar::-webkit-scrollbar { width:3px; }
+    .sidebar::-webkit-scrollbar-thumb { background:var(--border2); border-radius:2px; }
+    .mini-cal {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:10px; padding:12px;
+      box-shadow:0 4px 18px rgba(27,79,122,0.18),0 1px 4px rgba(0,0,0,0.09);
+    }
+    .mini-cal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .mini-cal-header span { font-size:11px; font-weight:700; color:var(--text); letter-spacing:.03em; }
+    .mini-cal-header button { background:none; border:none; color:var(--muted); font-size:13px; padding:2px 5px; border-radius:4px; }
+    .mini-cal-header button:hover { color:var(--accent); }
+    .mini-cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; }
+    .mini-cal-dow { font-size:9px; color:var(--muted); text-align:center; padding:2px 0 4px; font-weight:700; text-transform:uppercase; }
+    .mini-cal-day {
+      aspect-ratio:1; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; border-radius:5px;
+      position:relative; font-size:10px; color:var(--muted); font-weight:500;
+    }
+    .mini-cal-day:hover { background:var(--accent-light); color:var(--accent); }
+    .mini-cal-day.today { background:var(--accent-light); color:var(--accent); font-weight:700; }
+    .mini-cal-day.selected { background:var(--accent); color:#fff; font-weight:700; }
+    .mini-cal-day.other-month { opacity:.32; }
+    .day-dots { display:flex; gap:2px; position:absolute; bottom:2px; }
+    .day-dot { width:3px; height:3px; border-radius:50%; }
+    .panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .panel-header span { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+    .panel-header button { background:none; border:none; color:var(--accent); font-size:17px; line-height:1; padding:0 2px; }
+    .team-panel { flex:1; }
+    .team-item {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:8px; padding:9px 10px; margin-bottom:6px;
+      display:flex; align-items:center; gap:9px;
+      box-shadow:0 3px 14px rgba(27,79,122,0.16),0 1px 4px rgba(0,0,0,0.08);
+    }
+    .team-item:hover { border-color:var(--accent); box-shadow:0 6px 24px rgba(27,79,122,0.26),0 2px 6px rgba(0,0,0,0.10); }
+    .team-item.active-filter { border-color:var(--accent); background:var(--accent-light); }
+    .avatar { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#fff; flex-shrink:0; }
+    .avatar-sm { width:20px; height:20px; border-radius:5px; display:inline-flex; align-items:center; justify-content:center; font-size:8px; font-weight:800; color:#fff; flex-shrink:0; }
+    .team-info { flex:1; min-width:0; }
+    .team-name { font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); }
+    .team-count { font-size:10px; color:var(--muted); }
+    .team-actions { display:flex; gap:3px; opacity:0; }
+    .team-item:hover .team-actions { opacity:1; }
+    .team-act-btn { background:none; border:1px solid var(--border); color:var(--muted); font-size:9px; border-radius:4px; padding:2px 5px; }
+    .team-act-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .team-act-btn.danger:hover { border-color:var(--high); color:var(--high); }
+    .no-team { font-size:11px; color:var(--muted); text-align:center; padding:18px 0; line-height:1.6; }
+    /* ─── Sidebar Quick-Add & Panels ─────────────────────────────────────────── */
+    .sb-quick-add { }
+    .sb-quick-add input {
+      width:100%; background:var(--surface); border:1px solid var(--border);
+      border-radius:8px; padding:8px 11px; font-size:12px; color:var(--text);
+      font-family:inherit; outline:none; transition:border-color .15s, box-shadow .15s;
+    }
+    .sb-quick-add input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+    .sb-quick-add input::placeholder { color:var(--muted); }
+    .sb-panel {
+      background:var(--surface); border:1px solid var(--border); border-radius:10px;
+      padding:10px 11px;
+      box-shadow:0 3px 14px rgba(27,79,122,0.13),0 1px 3px rgba(0,0,0,0.07);
+    }
+    .sb-panel .panel-header { margin-bottom:7px; }
+    .sb-task-item {
+      display:flex; align-items:center; gap:7px;
+      padding:5px 0; border-bottom:1px solid var(--border);
+    }
+    .sb-task-item:last-child { border-bottom:none; }
+    .sb-check {
+      background:none; border:1.5px solid var(--border2); border-radius:50%;
+      width:16px; height:16px; flex-shrink:0; color:var(--low); font-size:9px;
+      display:flex; align-items:center; justify-content:center; padding:0;
+      transition:all .15s;
+    }
+    .sb-check:hover { border-color:var(--low); background:var(--low-bg); }
+    .sb-task-title {
+      font-size:11.5px; color:var(--text2); font-weight:500; line-height:1.35; flex:1;
+      overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    }
+    .sb-task-title:hover { color:var(--accent); }
+    .sb-days-late {
+      font-size:10px; font-weight:700; color:var(--high); background:var(--high-bg);
+      border-radius:4px; padding:1px 5px; flex-shrink:0;
+    }
+
+    .sb-empty { font-size:11px; color:var(--muted); text-align:center; padding:6px 0; }
+    /* ─── Sidebar collapsible / draggable sections ───────────────────────────── */
+    #sbPanelsContainer { display:flex; flex-direction:column; gap:20px; flex:1; }
+    .sb-section { position:relative; transition:opacity .15s; }
+    .sb-section-hdr {
+      display:flex; align-items:center; gap:6px;
+      cursor:pointer; user-select:none; margin-bottom:0;
+      justify-content:flex-start;
+    }
+    .sb-section-hdr .sb-chevron { margin-left:auto; font-size:10px; color:var(--muted); transition:transform .2s; }
+    .sb-section.collapsed .sb-chevron { transform:rotate(-90deg); }
+    .sb-grip {
+      color:var(--border2); font-size:15px; cursor:grab; line-height:1;
+      padding:0 2px; flex-shrink:0; letter-spacing:-1px;
+    }
+    .sb-grip:hover { color:var(--accent); }
+    .sb-section.sb-dragging { opacity:.4; }
+    .sb-section.sb-drag-over { outline:2px dashed var(--accent); outline-offset:3px; border-radius:11px; }
+    .sb-panel-body {
+      overflow:hidden; transition:max-height .25s ease, opacity .18s, margin-top .25s;
+      max-height:800px; opacity:1; margin-top:8px;
+    }
+    .sb-section.collapsed .sb-panel-body { max-height:0; opacity:0; margin-top:0; pointer-events:none; }
+    /* Calendar section — strip inner card chrome when nested */
+    .sb-cal-section .mini-cal {
+      box-shadow:none; border:none; padding:0; background:transparent;
+    }
+    /* Team section header tweak */
+    .sb-team-hdr-right { display:flex; align-items:center; gap:4px; margin-left:auto; }
+    .sb-team-hdr-right button { background:none; border:none; color:var(--accent); font-size:17px; line-height:1; padding:0 2px; }
+    .sb-team-hdr-right .sb-chevron { margin-left:0; }
+
+    .sb-link-item {
+      display:flex; align-items:center; gap:7px;
+      padding:5px 0; border-bottom:1px solid var(--border);
+    }
+    .sb-link-item:last-child { border-bottom:none; }
+    .sb-link-icon {
+      width:22px; height:22px; border-radius:5px; flex-shrink:0;
+      background:var(--accent-light); display:flex; align-items:center;
+      justify-content:center; font-size:11px;
+    }
+    .sb-link-info { flex:1; min-width:0; }
+    .sb-link-title {
+      font-size:11px; color:var(--text2); white-space:nowrap;
+      overflow:hidden; text-overflow:ellipsis; display:block;
+    }
+    .sb-link-title:hover { color:var(--accent); }
+    .sb-link-sub {
+      font-size:10px; color:var(--muted); white-space:nowrap;
+      overflow:hidden; text-overflow:ellipsis; display:block;
+    }
+    .sb-link-open {
+      background:none; border:1px solid var(--border); border-radius:5px;
+      color:var(--muted); font-size:10px; padding:2px 5px; flex-shrink:0;
+      text-decoration:none; line-height:1.4;
+    }
+    .sb-link-open:hover { border-color:var(--accent); color:var(--accent); }
+
+
+    .main-content { flex:1; min-width:0; display:flex; flex-direction:column; }
+    .filter-bar {
+      display:flex; align-items:center; gap:7px;
+      padding:10px 22px; border-bottom:1px solid var(--border);
+      background:var(--surface); flex-wrap:wrap;
+      position:sticky; top:56px; z-index:50;
+    }
+    .filter-bar input[type=text], .filter-bar select {
+      background:var(--bg); border:1px solid var(--border);
+      color:var(--text); border-radius:6px; padding:6px 10px;
+      font-size:12px; font-family:inherit; outline:none;
+    }
+    .filter-bar input[type=text] { min-width:180px; }
+    .filter-bar input[type=text]:focus, .filter-bar select:focus { border-color:var(--accent); }
+    .filter-bar select option { background:#fff; color:#1C1B18; }
+    body.dark .filter-bar select option { background:#1E2230; color:#E8E6E0; }
+    .filter-clear-btn {
+      background:none; border:1px solid var(--border); color:var(--muted);
+      border-radius:6px; padding:6px 11px; font-size:11px; white-space:nowrap; font-family:inherit;
+    }
+    .filter-clear-btn:hover { border-color:var(--high); color:var(--high); }
+    .filter-count { font-size:11px; color:var(--muted); margin-left:auto; white-space:nowrap; }
+
+    /* ── Active filter chips strip ───────────────────────────────────── */
+    .active-filters {
+      display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+      padding:8px 22px; border-bottom:1px solid var(--border); background:var(--surface);
+      position:sticky; top:calc(56px + var(--filter-bar-h, 49px)); z-index:49;
+    }
+    .active-filter-label {
+      font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.07em;
+      color:var(--muted); margin-right:4px;
+    }
+    .active-filter-chip {
+      display:inline-flex; align-items:center; gap:6px;
+      background:var(--accent-light); border:1px solid var(--accent);
+      color:var(--accent); padding:3px 4px 3px 9px; border-radius:14px;
+      font-size:11px; font-weight:600; font-family:inherit;
+    }
+    .active-filter-chip button {
+      background:none; border:none; color:var(--accent); font-size:13px;
+      line-height:1; padding:0 5px; border-radius:50%; cursor:pointer;
+      width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center;
+    }
+    .active-filter-chip button:hover { background:rgba(0,0,0,0.08); }
+    .active-filter-clear {
+      background:none; border:none; color:var(--muted); font-size:11px;
+      padding:3px 8px; border-radius:6px; font-family:inherit; cursor:pointer;
+      text-decoration:underline; text-underline-offset:2px;
+    }
+    .active-filter-clear:hover { color:var(--high); }
+    .view-area { flex:1; padding:22px 26px; animation:fadeIn .25s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+    .dash-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:22px; }
+    .dash-header h2 { font-size:22px; font-weight:800; color:var(--accent); }
+    .dash-header .dash-sub { font-size:12px; color:var(--muted); margin-top:3px; }
+    .dash-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); gap:14px; margin-bottom:28px; }
+    .dash-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:10px; padding:18px 20px; border-top:3px solid var(--accent);
+      box-shadow:0 4px 20px rgba(27,79,122,0.20),0 1px 5px rgba(0,0,0,0.09);
+    }
+    .dash-card:hover { box-shadow:0 10px 36px rgba(27,79,122,0.30),0 3px 8px rgba(0,0,0,0.11); transform:translateY(-2px); }
+    .dash-card-num { font-size:30px; font-weight:800; line-height:1; margin-bottom:6px; font-variant-numeric:tabular-nums; }
+    .dash-card-label { font-size:10px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+    .dash-card-sub { font-size:10px; color:var(--muted); margin-top:3px; }
+    .dash-section-label { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:12px; }
+    .dash-recent { display:flex; flex-direction:column; gap:6px; }
+    .dash-recent-item {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:8px; padding:10px 14px; display:flex; align-items:center; gap:11px;
+      box-shadow:0 3px 16px rgba(27,79,122,0.17),0 1px 4px rgba(0,0,0,0.08);
+    }
+    .dash-recent-item:hover { border-color:var(--accent); box-shadow:0 8px 28px rgba(27,79,122,0.26),0 2px 6px rgba(0,0,0,0.10); }
+    .dash-recent-title { font-size:13px; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text); }
+    .dash-recent-meta { display:flex; align-items:center; gap:7px; flex-shrink:0; }
+    .status-badge, .priority-badge {
+      display:inline-flex; align-items:center; padding:2px 9px; border-radius:20px;
+      font-size:10px; font-weight:700; white-space:nowrap; letter-spacing:.02em;
+    }
+    .status-badge { border:1px solid transparent; }
+    .status-badge:hover { opacity:.88; }
+    button.status-badge { border:1px solid transparent; font-family:inherit; cursor:pointer; }
+    button.status-badge:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .status-badge .status-caret { margin-left:5px; font-size:8px; opacity:.65; }
+
+    /* ── Status picker popover ────────────────────────────── */
+    .status-picker {
+      position:fixed; z-index:600; min-width:170px;
+      background:var(--surface); border:1px solid var(--border2); border-radius:10px;
+      padding:5px; box-shadow:0 12px 36px rgba(0,0,0,0.18);
+      animation:modalIn .14s ease;
+    }
+    .status-picker button {
+      display:flex; align-items:center; gap:8px; width:100%; padding:7px 10px;
+      border:none; background:none; border-radius:6px; font-size:12px;
+      color:var(--text); font-family:inherit; text-align:left;
+    }
+    .status-picker button:hover { background:var(--accent-light); }
+    .status-picker button.is-current { background:var(--bg3); font-weight:600; }
+    .status-picker .sp-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .status-picker .sp-check { margin-left:auto; font-size:11px; color:var(--accent); }
+
+    /* ── Toast w/ Undo action ────────────────────────────── */
+    .toast { display:flex; align-items:center; gap:14px; }
+    .toast-undo {
+      background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.30);
+      color:#fff; font-weight:700; font-size:11px; letter-spacing:.05em;
+      padding:3px 9px; border-radius:5px; cursor:pointer; text-transform:uppercase;
+      font-family:inherit;
+    }
+    .toast-undo:hover { background:rgba(255,255,255,0.30); }
+    .tracker-wrap {
+      overflow-x:auto; border-radius:10px; border:1px solid var(--border);
+      box-shadow:0 6px 28px rgba(27,79,122,0.20),0 2px 6px rgba(0,0,0,0.09);
+    }
+    .tracker-wrap::-webkit-scrollbar { height:5px; }
+    .tracker-wrap::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+    .tracker-table { width:100%; border-collapse:collapse; font-size:12px; white-space:nowrap; }
+    .tracker-table thead th {
+      background:var(--bg3); border-bottom:1px solid var(--border2);
+      padding:10px 13px; text-align:left; font-size:10px; font-weight:800;
+      text-transform:uppercase; letter-spacing:.07em; color:var(--muted);
+      position:sticky; top:0; z-index:3; white-space:nowrap; user-select:none;
+    }
+    .tracker-table thead th:first-child { position:sticky; left:0; z-index:4; background:var(--bg3); }
+    .tracker-table tbody tr { border-bottom:1px solid var(--border); }
+    .tracker-table tbody tr:hover { background:var(--accent-light); }
+    .tracker-table tbody tr:nth-child(even) { background:var(--surface2); }
+    .tracker-table tbody tr:nth-child(even):hover { background:var(--accent-light); }
+    .tracker-table tbody tr.status-completed td { opacity:.50; }
+    .tracker-table tbody tr.status-archived td { opacity:.35; }
+    .tracker-table td { padding:9px 13px; vertical-align:middle; color:var(--text2); max-width:240px; }
+    .tracker-table td:first-child { position:sticky; left:0; z-index:2; background:var(--surface); color:var(--text); font-weight:500; }
+    .tracker-table tbody tr:nth-child(even) td:first-child { background:var(--surface2); }
+    .tracker-table tbody tr:hover td:first-child { background:var(--accent-light); }
+    .tracker-table td .cell-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:200px; display:block; }
+    .tracker-table td.col-title { min-width:200px; }
+    .tracker-table td.col-notes .cell-text { color:var(--muted); font-size:11px; }
+    .drive-link { color:var(--accent); text-decoration:none; font-size:11px; font-weight:600; }
+    .drive-link:hover { text-decoration:underline; }
+    .expert-yes { color:var(--gold); font-weight:700; font-size:11px; }
+    .budget-val { font-variant-numeric:tabular-nums; }
+    .action-cell { display:flex; gap:4px; }
+    .tbl-btn {
+      background:var(--bg); border:1px solid var(--border); color:var(--muted);
+      border-radius:5px; width:24px; height:24px; font-size:11px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .tbl-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--accent-light); }
+    .tbl-btn.del:hover { color:var(--high); border-color:var(--high); background:rgba(196,48,63,0.07); }
+    .tracker-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:10px; }
+    .tracker-header h2 { font-size:18px; font-weight:800; color:var(--accent); }
+    .tracker-header-actions { display:flex; align-items:center; gap:8px; }
+    .cols-btn {
+      background:var(--bg3); border:1px solid var(--border); color:var(--text2);
+      border-radius:6px; padding:5px 11px; font-size:12px; font-family:inherit;
+    }
+    .cols-btn:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-light); }
+    .cols-popover {
+      position:absolute; z-index:600; min-width:200px; right:0; top:calc(100% + 6px);
+      background:var(--surface); border:1px solid var(--border2); border-radius:10px;
+      padding:6px; box-shadow:0 12px 36px rgba(0,0,0,0.18); animation:modalIn .14s ease;
+    }
+    .cols-popover label {
+      display:flex; align-items:center; gap:9px; padding:6px 10px; border-radius:6px;
+      font-size:12px; color:var(--text); cursor:pointer; user-select:none;
+    }
+    .cols-popover label:hover { background:var(--accent-light); }
+    .cols-popover input[type=checkbox] { width:14px; height:14px; accent-color:var(--accent); }
+    .cols-popover-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:6px 10px 4px; font-size:9px; text-transform:uppercase; letter-spacing:.07em;
+      color:var(--muted); font-weight:800;
+    }
+    .cols-popover-header button {
+      background:none; border:none; color:var(--accent); font-size:10px; font-weight:700;
+      cursor:pointer; font-family:inherit; text-transform:uppercase; letter-spacing:.05em;
+    }
+    .cols-wrap-rel { position:relative; }
+    .tracker-empty { text-align:center; padding:48px; color:var(--muted); font-size:13px; }
+    .kanban-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+    .kanban-header h2 { font-size:18px; font-weight:800; color:var(--accent); }
+    .kanban-board { display:grid; grid-template-columns:repeat(7,minmax(210px,1fr)); gap:10px; overflow-x:auto; padding-bottom:8px; }
+    .kanban-board::-webkit-scrollbar { height:5px; }
+    .kanban-board::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+    .kanban-col { background:var(--surface2); border:1px solid var(--border); border-radius:10px; display:flex; flex-direction:column; min-height:400px; overflow:hidden; }
+    .kanban-col-header { padding:11px 12px 10px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:7px; background:var(--surface); }
+    .kanban-col-accent { width:3px; height:16px; border-radius:2px; flex-shrink:0; }
+    .kanban-col-label { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
+    .kanban-col-count { margin-left:auto; font-size:10px; color:var(--muted); background:var(--bg3); border-radius:10px; padding:1px 7px; font-weight:600; }
+    .kanban-col-body { flex:1; padding:8px 7px; display:flex; flex-direction:column; gap:6px; overflow-y:auto; }
+    .kanban-col-body::-webkit-scrollbar { width:3px; }
+    .kanban-col-body::-webkit-scrollbar-thumb { background:var(--border2); border-radius:2px; }
+    .kanban-card {
+      background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 12px;
+      box-shadow:0 4px 18px rgba(27,79,122,0.19),0 1px 5px rgba(0,0,0,0.09);
+    }
+    .kanban-card:hover { border-color:var(--accent); box-shadow:0 8px 30px rgba(27,79,122,0.28),0 3px 8px rgba(0,0,0,0.11); transform:translateY(-2px); }
+    .kanban-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; }
+    .kanban-card-top .kanban-card-title { flex:1; }
+    .kanban-card-del { flex-shrink:0; background:none; border:none; cursor:pointer; color:var(--text3); font-size:11px; padding:0 2px; line-height:1; border-radius:4px; opacity:0; transition:opacity 0.15s,color 0.15s; }
+    .kanban-card:hover .kanban-card-del { opacity:1; }
+    .kanban-card-del:hover { color:var(--high); }
+    .kanban-card-title { font-size:12px; font-weight:600; margin-bottom:7px; line-height:1.45; white-space:normal; color:var(--text); }
+    .kanban-card-meta { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .kanban-card-date { font-size:10px; color:var(--muted); }
+    .kanban-card-date.overdue { color:var(--high); font-weight:600; }
+    .kanban-add { margin-top:auto; padding:8px; text-align:center; font-size:11px; color:var(--muted); border-radius:6px; }
+    /* ─── Kanban drag-and-drop ───────────────────────────────────────────────── */
+    .kanban-card[draggable="true"] { cursor:grab; }
+    .kanban-card.kn-dragging { opacity:.3; cursor:grabbing; transform:none !important; box-shadow:none !important; }
+    .kanban-col-body.kn-drag-over {
+      background:var(--accent-light);
+      outline:2px dashed var(--accent); outline-offset:-3px;
+      border-radius:0 0 9px 9px;
+    }
+    .kn-placeholder {
+      height:56px; border:2px dashed var(--accent); border-radius:8px;
+      background:var(--accent-light); opacity:.55; flex-shrink:0;
+    }
+
+    .kanban-add:hover { color:var(--accent); background:var(--accent-light); }
+    .day-header { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+    .day-header h2 { font-size:20px; font-weight:800; color:var(--accent); }
+    .day-header .date-sub { font-size:12px; color:var(--muted); }
+    .add-task-btn { margin-left:auto; background:var(--accent); border:none; color:#fff; border-radius:7px; padding:7px 16px; font-size:12px; font-weight:600; white-space:nowrap; font-family:inherit; }
+    .add-task-btn:hover { background:var(--accent2); transform:translateY(-1px); }
+    .day-filter-bar { display:flex; gap:5px; margin-bottom:14px; flex-wrap:wrap; }
+    .filter-chip { padding:4px 12px; border-radius:20px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:11px; font-family:inherit; }
+    .filter-chip.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .filter-chip.high { border-color:var(--high); }
+    .filter-chip.high.active { background:var(--high); border-color:var(--high); color:#fff; }
+    .filter-chip.med { border-color:var(--med); }
+    .filter-chip.med.active { background:var(--med); border-color:var(--med); color:#fff; }
+    .filter-chip.low { border-color:var(--low); }
+    .filter-chip.low.active { background:var(--low); border-color:var(--low); color:#fff; }
+    .task-list { display:flex; flex-direction:column; gap:8px; }
+    .task-card { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:12px 15px; display:flex; align-items:flex-start; gap:12px; box-shadow:0 4px 18px rgba(27,79,122,0.19),0 1px 5px rgba(0,0,0,0.09); }
+    .task-card:hover { border-color:var(--accent); box-shadow:0 8px 28px rgba(27,79,122,0.27),0 3px 7px rgba(0,0,0,0.10); }
+    .task-card.is-completed { opacity:.48; }
+    .task-card.is-archived { opacity:.32; }
+    .task-check { width:17px; height:17px; border-radius:4px; border:1.5px solid var(--border2); flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; }
+    .task-check.checked { background:var(--low); border-color:var(--low); }
+    .task-check.checked::after { content:'✓'; font-size:10px; color:#fff; font-weight:800; }
+    .task-body { flex:1; min-width:0; }
+    .task-title { font-size:13px; font-weight:600; margin-bottom:5px; line-height:1.4; color:var(--text); }
+    .task-card.is-completed .task-title { text-decoration:line-through; color:var(--muted); }
+    .task-meta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .task-time { font-size:10px; color:var(--muted); }
+    .task-notes { font-size:11px; color:var(--muted); margin-top:5px; line-height:1.55; }
+    .task-category-tag { font-size:10px; padding:2px 7px; border-radius:8px; font-weight:700; background:var(--accent-light); color:var(--accent); }
+    .task-actions { display:flex; gap:4px; opacity:0; }
+    .task-card:hover .task-actions { opacity:1; }
+    .task-action-btn { background:var(--bg3); border:1px solid var(--border); color:var(--muted); border-radius:5px; width:25px; height:25px; font-size:11px; display:flex; align-items:center; justify-content:center; }
+    .task-action-btn:hover { color:var(--accent); border-color:var(--accent); background:var(--accent-light); }
+    .task-action-btn.del:hover { color:var(--high); border-color:var(--high); background:rgba(196,48,63,0.07); }
+    .subtask-list { margin-top:8px; display:flex; flex-direction:column; gap:4px; }
+    .subtask-item { display:flex; align-items:flex-start; gap:7px; }
+    .subtask-check { width:13px; height:13px; min-width:13px; border-radius:3px; border:1.5px solid var(--border2); margin-top:3px; display:flex; align-items:center; justify-content:center; }
+    .subtask-check.checked { background:var(--low); border-color:var(--low); }
+    .subtask-check.checked::after { content:'✓'; font-size:7px; color:#fff; font-weight:800; }
+    .subtask-label { font-size:11px; color:var(--muted); line-height:1.5; }
+    .subtask-label.done { text-decoration:line-through; opacity:.5; }
+    .subtask-progress { font-size:10px; color:var(--muted); margin-top:6px; display:flex; align-items:center; gap:6px; }
+    .subtask-prog-bar { flex:1; height:2px; background:var(--border); border-radius:2px; }
+    .subtask-prog-fill { height:2px; background:var(--low); border-radius:2px; transition:width .3s; }
+    .subtask-editor { display:flex; flex-direction:column; gap:5px; margin-bottom:6px; }
+    .subtask-editor-row { display:flex; align-items:center; gap:6px; }
+    .subtask-editor-row input { flex:1; background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:6px; padding:6px 10px; font-size:12px; font-family:inherit; outline:none; }
+    .subtask-editor-row input:focus { border-color:var(--accent); }
+    .subtask-rm-btn { background:none; border:none; color:var(--muted); font-size:16px; padding:0 3px; line-height:1; }
+    .subtask-rm-btn:hover { color:var(--high); }
+    .subtask-add-btn { background:none; border:1px dashed var(--border2); color:var(--muted); border-radius:6px; padding:6px 10px; font-size:11px; text-align:left; font-family:inherit; width:100%; }
+    .subtask-add-btn:hover { color:var(--accent); border-color:var(--accent); }
+    .weekly-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:9px; }
+    .week-col { background:var(--surface); border:1px solid var(--border); border-radius:10px; min-height:280px; display:flex; flex-direction:column; overflow:hidden; }
+    .week-col.today-col { border-color:var(--accent); }
+    .week-col-header { padding:9px 9px 8px; border-bottom:1px solid var(--border); text-align:center; background:var(--surface2); }
+    .week-col-header .dow { font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+    .week-col-header .dom { font-size:18px; font-weight:700; margin-top:1px; color:var(--text); }
+    .week-col.today-col .dom { color:var(--accent); }
+    .week-col-body { flex:1; padding:7px 6px; display:flex; flex-direction:column; gap:4px; }
+    .week-task-chip { background:var(--surface); border:1px solid var(--border); border-radius:5px; padding:5px 7px; font-size:10px; display:flex; align-items:center; gap:4px; box-shadow:0 2px 10px rgba(27,79,122,0.16),0 1px 3px rgba(0,0,0,0.07); }
+    .week-task-chip:hover { background:var(--accent-light); border-color:var(--accent); box-shadow:0 5px 18px rgba(27,79,122,0.24); }
+    .week-task-chip.is-completed { opacity:.40; text-decoration:line-through; }
+    .wk-add { margin-top:auto; font-size:10px; color:var(--muted); text-align:center; padding:5px; border-radius:5px; }
+    .wk-add:hover { color:var(--accent); background:var(--accent-light); }
+    .section-sep { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:18px 0 8px; display:flex; align-items:center; gap:8px; }
+    .section-sep::after { content:''; flex:1; height:1px; background:var(--border); }
+    .empty-state { text-align:center; padding:52px 0; color:var(--muted); font-size:13px; line-height:1.7; }
+    .empty-state .e-icon { font-size:32px; margin-bottom:10px; }
+    .modal-overlay { position:fixed; inset:0; background:rgba(28,27,24,0.45); z-index:500; display:none; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
+    .modal-overlay.open { display:flex; }
+    .modal { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; width:min(460px,95vw); animation:modalIn .18s ease; max-height:90vh; overflow-y:auto; box-shadow:0 12px 40px rgba(27,79,122,0.14); }
+    .modal-wide { width:min(720px,95vw); }
+    .modal::-webkit-scrollbar { width:3px; }
+    .modal::-webkit-scrollbar-thumb { background:var(--border2); border-radius:2px; }
+    @keyframes modalIn { from{opacity:0;transform:scale(.96) translateY(8px)} to{opacity:1;transform:scale(1) translateY(0)} }
+    .modal-head { display:flex; align-items:center; gap:8px; margin-bottom:18px; }
+    .modal-head h3 { margin-bottom:0; flex:1; }
+    .modal-close-btn { background:none; border:1px solid var(--border); color:var(--muted); font-size:14px; line-height:1; padding:4px 8px; border-radius:7px; flex-shrink:0; transition:all .15s; }
+    .modal-close-btn:hover { background:var(--high-bg); border-color:var(--high); color:var(--high); }
+    .modal h3 { font-size:16px; font-weight:800; margin-bottom:18px; color:var(--accent); }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+    .form-row { margin-bottom:14px; }
+    .form-full { grid-column:1 / -1; }
+    .form-row label { display:block; font-size:11px; color:var(--muted); margin-bottom:4px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; }
+    .form-row input, .form-row select, .form-row textarea { width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:7px; padding:8px 11px; font-size:13px; font-family:inherit; outline:none; }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(27,79,122,0.10); }
+    .form-row select option { background:#fff; color:#1C1B18; }
+    body.dark .form-row select option { background:#1E2230; color:#E8E6E0; }
+    .form-row textarea { resize:vertical; min-height:68px; }
+    #fCategorySelect { margin-bottom:0; border-radius:7px 7px 0 0; }
+    #fCategory { border-top:none; border-radius:0 0 7px 7px; font-size:13px; }
+
+    /* ── Modal progressive disclosure ──────────────────────────────────── */
+    .more-row { display:none; }
+    .modal.more-open .more-row { display:block; animation:moreIn .2s ease; }
+    .more-toggle {
+      display:flex; align-items:center; gap:8px; width:100%;
+      background:none; border:none; border-top:1px solid var(--border);
+      padding:10px 0 6px; margin-top:2px;
+      font-size:11px; font-weight:700; color:var(--text2);
+      text-transform:uppercase; letter-spacing:.07em;
+      cursor:pointer; font-family:inherit; text-align:left;
+    }
+    .more-toggle:hover { color:var(--accent); }
+    .more-toggle::before {
+      content:'\25B8'; display:inline-block; transition:transform .18s ease;
+      font-size:10px; color:var(--muted);
+    }
+    .modal.more-open .more-toggle::before { transform:rotate(90deg); }
+    .more-toggle-hint { color:var(--muted); font-weight:500; text-transform:none; letter-spacing:0; margin-left:auto; font-size:11px; }
+    .modal.more-open .more-toggle-hint { display:none; }
+    @keyframes moreIn { from{opacity:0;transform:translateY(-3px)} to{opacity:1;transform:translateY(0)} }
+    .modal-btns { display:flex; gap:8px; justify-content:flex-end; margin-top:18px; }
+    .btn-cancel { background:var(--bg); border:1px solid var(--border); color:var(--text2); border-radius:7px; padding:8px 18px; font-size:12px; font-family:inherit; }
+    .btn-cancel:hover { border-color:var(--accent); color:var(--accent); }
+    .btn-save { background:var(--accent); border:none; color:#fff; border-radius:7px; padding:8px 22px; font-size:12px; font-weight:600; font-family:inherit; }
+    .btn-save:hover { background:var(--accent2); }
+    .btn-danger { background:rgba(196,48,63,0.08); border:1px solid var(--high); color:var(--high); border-radius:7px; padding:8px 14px; font-size:12px; font-family:inherit; }
+    .color-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .color-swatch { width:22px; height:22px; border-radius:50%; border:2px solid transparent; }
+    .color-swatch.selected { border-color:var(--text); transform:scale(1.2); }
+    .toast { position:fixed; bottom:22px; right:22px; background:var(--accent); color:#fff; border-radius:8px; padding:9px 18px; font-size:12px; font-weight:600; z-index:999; animation:toastIn .22s ease; display:none; box-shadow:0 4px 16px rgba(27,79,122,0.25); }
+    @keyframes toastIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .theme-toggle { display:flex; align-items:center; gap:7px; background:var(--bg3); border:1px solid var(--border); border-radius:20px; padding:4px 10px 4px 6px; flex-shrink:0; user-select:none; }
+    .theme-toggle-icon { font-size:13px; line-height:1; }
+    .theme-toggle-track { width:32px; height:18px; border-radius:9px; background:var(--border2); position:relative; flex-shrink:0; }
+    body.dark .theme-toggle-track { background:var(--accent); }
+    .theme-toggle-thumb { position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.20); transition:transform .3s cubic-bezier(.4,0,.2,1); }
+    body.dark .theme-toggle-thumb { transform:translateX(14px); }
+    .theme-toggle-label { font-size:11px; font-weight:600; color:var(--muted); min-width:26px; letter-spacing:.02em; }
+    .add-task-top-btn .short { display:none; }
+
+    /* ── Topbar responsive collapse ──────────────────────────────────────── */
+    @media (max-width:1280px) {
+      .topbar { gap:10px; padding:0 16px; }
+      .topbar-brand .brand-full { display:none; }
+      .topbar-brand .brand-short { display:inline; }
+      .theme-toggle-label { display:none; }
+      .theme-toggle { padding:4px 6px; }
+      .view-tab { padding:5px 10px; }
+      .add-task-top-btn .full { display:none; }
+      .add-task-top-btn .short { display:inline; }
+      .sync-btn .sync-label { display:none; }
+      .sync-btn::before { content:'\2913'; font-size:13px; line-height:1; }
+    }
+    @media (max-width:960px) {
+      .topbar { flex-wrap:wrap; height:auto; min-height:56px; padding:8px 14px; }
+      .topbar-right { width:100%; margin-left:0; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
+      .view-tabs { order:5; flex-basis:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      .view-tabs::-webkit-scrollbar { height:0; }
+      .topbar-divider { display:none; }
+      .filter-bar { top:auto; position:relative; }
+      .sidebar { top:0; }
+    }
+
+    /* ── Timeline / Gantt ─────────────────────────────────────────────────── */
+    .tl-outer { display:flex; flex-direction:column; height:100%; padding:22px 26px 0; gap:14px; }
+    .tl-controls { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    .tl-controls h2 { font-size:18px; font-weight:800; color:var(--accent); margin-right:6px; }
+    .tl-zoom-btn { padding:5px 13px; border-radius:6px; border:1px solid var(--border); background:var(--bg3); color:var(--text2); font-size:11px; font-weight:600; }
+    .tl-zoom-btn.active, .tl-zoom-btn:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .tl-nav-btn { background:var(--bg3); border:1px solid var(--border); color:var(--text2); border-radius:6px; width:28px; height:28px; font-size:15px; }
+    .tl-nav-btn:hover { background:var(--accent-light); border-color:var(--accent); color:var(--accent); }
+    .tl-today-btn { padding:5px 12px; border-radius:6px; border:1px solid var(--border); background:var(--bg3); color:var(--text2); font-size:11px; font-weight:600; }
+    .tl-today-btn:hover { background:var(--accent-light); border-color:var(--accent); color:var(--accent); }
+    .tl-task-count { margin-left:auto; font-size:11px; color:var(--muted); }
+    .tl-grid-wrap { flex:1; overflow:auto; min-height:0; border:1px solid var(--border); border-radius:10px; box-shadow:0 4px 18px rgba(27,79,122,0.12),0 1px 4px rgba(0,0,0,0.06); background:var(--surface); margin-bottom:22px; }
+    .tl-grid-wrap::-webkit-scrollbar { width:7px; height:7px; }
+    .tl-grid-wrap::-webkit-scrollbar-thumb { background:var(--border2); border-radius:4px; }
+    .tl-head { position:sticky; top:0; z-index:12; display:flex; flex-shrink:0; border-bottom:2px solid var(--border2); background:var(--surface); }
+    .tl-head-name { position:sticky; left:0; z-index:13; width:210px; min-width:210px; padding:0 14px; border-right:2px solid var(--border2); background:var(--surface); display:flex; align-items:flex-end; padding-bottom:8px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+    .tl-dates-area { flex:1; }
+    .tl-months-row { display:flex; border-bottom:1px solid var(--border); }
+    .tl-month-label { flex-shrink:0; padding:6px 0 4px 10px; font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; border-right:2px solid var(--border2); background:var(--surface2); }
+    .tl-days-row { display:flex; }
+    .tl-day-cell { flex-shrink:0; text-align:center; padding:3px 0 6px; border-right:1px solid var(--border); background:var(--surface); }
+    .tl-day-cell.is-today { background:rgba(27,79,122,0.07); }
+    .tl-day-cell.is-weekend { background:var(--surface2); }
+    .tl-day-cell.is-today .tl-day-num { color:var(--accent); font-weight:900; }
+    .tl-day-dow { display:block; font-size:8px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-top:3px; }
+    .tl-day-num { display:block; font-size:11px; font-weight:600; color:var(--text2); }
+    .tl-today-line { position:absolute; top:0; bottom:0; width:2px; background:var(--accent); opacity:.45; z-index:4; pointer-events:none; }
+    .tl-section-hdr { display:flex; align-items:center; border-bottom:1px solid var(--border); background:var(--bg3); position:sticky; left:0; }
+    .tl-section-hdr-label { position:sticky; left:0; padding:5px 14px; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); background:var(--bg3); }
+    .tl-row { display:flex; min-height:42px; align-items:stretch; border-bottom:1px solid var(--border); }
+    .tl-row:hover { background:rgba(27,79,122,0.03); }
+    .tl-row:last-child { border-bottom:none; }
+    .tl-row-name { position:sticky; left:0; z-index:5; width:210px; min-width:210px; padding:0 12px; display:flex; align-items:center; gap:7px; background:var(--surface); border-right:2px solid var(--border2); font-size:12px; font-weight:500; color:var(--text); }
+    .tl-del-btn { flex-shrink:0; background:none; border:none; cursor:pointer; color:var(--text3); font-size:11px; padding:0 3px; line-height:1; border-radius:4px; opacity:0; transition:opacity 0.15s,color 0.15s; margin-left:auto; }
+    .tl-row:hover .tl-del-btn { opacity:1; }
+    .tl-del-btn:hover { color:var(--high); }
+    .tl-row:hover .tl-row-name { background:var(--accent-light); }
+    .tl-row-name-text { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tl-row-track { position:relative; flex-shrink:0; }
+    .tl-col-bg { position:absolute; top:0; bottom:0; border-right:1px solid var(--border); pointer-events:none; }
+    .tl-col-bg.is-today { background:rgba(27,79,122,0.05); }
+    .tl-col-bg.is-weekend { background:rgba(0,0,0,0.025); }
+    .tl-bar { position:absolute; top:6px; height:30px; border-radius:5px; display:flex; align-items:center; font-size:10px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; user-select:none; z-index:3; box-shadow:0 2px 8px rgba(0,0,0,0.20); cursor:grab; min-width:6px; touch-action:none; }
+    .tl-bar:hover { box-shadow:0 4px 16px rgba(0,0,0,0.28); z-index:6; }
+    .tl-bar.is-dragging { cursor:grabbing; opacity:.85; box-shadow:0 8px 24px rgba(0,0,0,0.32); z-index:20; transform:translateY(-2px); }
+    .tl-bar-label { padding:0 6px; overflow:hidden; text-overflow:ellipsis; flex:1; pointer-events:none; font-size:10px; }
+    .tl-resize-handle { width:7px; height:100%; flex-shrink:0; background:rgba(0,0,0,0.18); cursor:ew-resize; }
+    .tl-resize-handle:hover { background:rgba(0,0,0,0.32); }
+    .tl-bar.is-overdue { outline:2px solid #E05565; outline-offset:-2px; }
+    .tl-bar.tl-ghost {
+      background:transparent !important;
+      border:2px dashed currentColor;
+      opacity:.55; cursor:grab;
+    }
+    .tl-bar.tl-ghost:hover { opacity:.85; }
+    .tl-bar.tl-ghost .tl-bar-label { opacity:.9; }
+    .tl-ghost-hint {
+      position:absolute; top:50%; transform:translateY(-50%);
+      left:6px; font-size:9px; color:var(--muted); pointer-events:none;
+      white-space:nowrap;
+    }
+
+    .tl-tip { position:fixed; z-index:9999; pointer-events:none; background:var(--surface); border:1px solid var(--border2); border-radius:9px; padding:11px 14px; box-shadow:0 6px 24px rgba(27,79,122,0.16); font-size:12px; min-width:190px; opacity:0; transition:opacity .15s; }
+    .tl-tip.visible { opacity:1; }
+    .tl-tip-title { font-weight:700; color:var(--text); margin-bottom:7px; font-size:13px; }
+    .tl-tip-row { color:var(--muted); margin-top:3px; line-height:1.5; }
+    .tl-tip-row strong { color:var(--text2); font-weight:600; }
+    .tl-tip-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+    .tl-empty { padding:50px; text-align:center; color:var(--muted); font-size:13px; }
+    /* ─── Budget Summary Footer ──────────────────────────────────────────────── */
+    .budget-footer {
+      margin:18px 22px 28px;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:12px; overflow:hidden;
+      box-shadow:0 3px 16px rgba(27,79,122,0.10),0 1px 4px rgba(0,0,0,0.06);
+    }
+    .budget-footer-hdr {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:13px 18px 11px; border-bottom:1px solid var(--border);
+      background:var(--surface2);
+    }
+    .budget-footer-hdr-left { display:flex; align-items:center; gap:8px; }
+    .budget-footer-title { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+    .budget-footer-total { font-size:15px; font-weight:800; color:var(--gold); }
+    .budget-rows { padding:14px 18px 6px; display:flex; flex-direction:column; gap:10px; }
+    .budget-row { display:flex; align-items:center; gap:12px; }
+    .budget-cat-name { font-size:11.5px; font-weight:600; color:var(--text2); width:180px; flex-shrink:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .budget-cat-name span { font-size:10px; font-weight:500; color:var(--muted); margin-left:5px; }
+    .budget-bar-wrap { flex:1; height:7px; background:var(--bg3); border-radius:4px; overflow:hidden; min-width:60px; }
+    .budget-bar { height:100%; border-radius:4px; transition:width .4s ease; }
+    .budget-amt { font-size:12px; font-weight:700; color:var(--text); width:90px; text-align:right; flex-shrink:0; }
+    .budget-pct { font-size:10px; color:var(--muted); width:36px; text-align:right; flex-shrink:0; }
+    .budget-uncategorised { font-size:11px; color:var(--muted); padding:4px 18px 14px; font-style:italic; }
+    .budget-footer-note { font-size:10px; color:var(--muted); padding:8px 18px 12px; border-top:1px solid var(--border); }
+
+    .tl-click-hint { font-size:9px; color:rgba(255,255,255,0.75); margin-left:4px; flex-shrink:0; }
+
+    /* ── Dashboard Mini Gantt ─────────────────────────────────────────────── */
+    .dash-gantt-section { margin-top:22px; }
+    .dash-gantt-section-label { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+    .dash-gantt-section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+    .dash-gantt-hint { font-size:10px; color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; margin-left:4px; }
+    .dash-gantt { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; box-shadow:0 4px 20px rgba(27,79,122,0.14),0 1px 5px rgba(0,0,0,0.07); }
+    .dash-gantt-scroll { overflow-x:auto; }
+    .dash-gantt-scroll::-webkit-scrollbar { height:4px; }
+    .dash-gantt-scroll::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+    .dash-gantt-inner { min-width:max-content; position:relative; }
+    .dash-gantt-head { display:flex; border-bottom:2px solid var(--border2); background:var(--surface); position:sticky; top:0; z-index:6; }
+    .dash-gantt-name-col { width:170px; min-width:170px; padding:6px 12px; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); border-right:2px solid var(--border2); background:var(--surface); position:sticky; left:0; z-index:7; display:flex; align-items:flex-end; }
+    .dash-gantt-dates { display:flex; }
+    .dash-gantt-day { flex-shrink:0; text-align:center; padding:3px 0 5px; border-right:1px solid var(--border); background:var(--surface); transition:background .15s; }
+    .dash-gantt-day.is-today { background:rgba(27,79,122,0.07); }
+    .dash-gantt-day.is-weekend { background:var(--surface2); }
+    .dash-gantt-day.is-today .dg-day-num { color:var(--accent); font-weight:900; }
+    .dg-dow { display:block; font-size:8px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-top:2px; }
+    .dg-day-num { display:block; font-size:10px; font-weight:600; color:var(--text2); }
+    .dash-gantt-row { display:flex; min-height:38px; border-bottom:1px solid var(--border); align-items:stretch; }
+    .dash-gantt-row:last-child { border-bottom:none; }
+    .dash-gantt-row:hover { background:rgba(27,79,122,0.025); }
+    .dash-gantt-row-name { width:170px; min-width:170px; padding:0 10px; display:flex; align-items:center; font-size:11px; font-weight:500; color:var(--text); border-right:2px solid var(--border2); background:var(--surface); position:sticky; left:0; z-index:3; overflow:hidden; transition:background .12s; }
+    .dash-gantt-row:hover .dash-gantt-row-name { background:var(--accent-light); }
+    .dash-gantt-row-name-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .dash-gantt-track { position:relative; flex-shrink:0; min-height:38px; }
+    .dash-gantt-col-bg { position:absolute; top:0; bottom:0; border-right:1px solid var(--border); pointer-events:none; }
+    .dash-gantt-col-bg.is-today { background:rgba(27,79,122,0.04); }
+    .dash-gantt-col-bg.is-weekend { background:rgba(0,0,0,0.018); }
+    .dash-gantt-bar { position:absolute; top:5px; height:28px; border-radius:5px; display:flex; align-items:center; padding:0 7px; font-size:10px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.16); transition:box-shadow .15s, transform .12s, opacity .12s; min-width:8px; z-index:2; }
+    .dash-gantt-bar:hover { box-shadow:0 4px 14px rgba(0,0,0,0.26); transform:translateY(-1px); }
+    .dash-gantt-today-line { position:absolute; top:0; bottom:0; width:2px; background:var(--accent); opacity:.4; z-index:4; pointer-events:none; }
+    .dash-gantt-empty { padding:28px; text-align:center; color:var(--muted); font-size:12px; line-height:1.6; }
+
+    /* ── Print ─────────────────────────────────────────────────────────────── */
+    @media print {
+      .theme-toggle { display:none !important; }
+      .topbar, .sidebar, .filter-bar, .export-wrap,
+      .task-actions, .action-cell, .add-task-top-btn,
+      .tbl-btn, .kanban-add, .wk-add { display:none !important; }
+      body { background:#fff; color:#000; font-size:11px; }
+      .page-layout { display:block; }
+      .main-content { padding:0; }
+      .view-area { padding:10px; }
+      .tracker-wrap { border:1px solid #ccc; border-radius:0; overflow:visible; box-shadow:none; }
+      .tracker-table thead th { background:#f0ede6; color:#1B4F7A; border-bottom:1px solid #999; position:static; }
+      .tracker-table tbody tr { border-bottom:1px solid #ddd; }
+      .tracker-table td { color:#000; background:#fff !important; }
+      .status-badge, .priority-badge { border:1px solid #ccc; }
+      h2 { font-size:16px; margin-bottom:10px; color:#1B4F7A; }
+    }
+    /* ── Hamburger menu button ───────────────────────────────────────────── */
+    .menu-btn {
+      display:none; background:none; border:1px solid var(--border);
+      color:var(--text2); border-radius:8px; width:38px; height:38px;
+      font-size:20px; line-height:1; flex-shrink:0;
+      align-items:center; justify-content:center; padding:0;
+    }
+    .menu-btn:hover { background:var(--accent-light); border-color:var(--accent); color:var(--accent); }
+
+    /* ── Sidebar overlay (behind drawer on mobile) ───────────────────────── */
+    .sidebar-overlay {
+      display:none; position:fixed; inset:0;
+      background:rgba(28,27,24,0.45); z-index:299;
+      backdrop-filter:blur(2px);
+    }
+    .sidebar-overlay.open { display:block; }
+
+    /* ── Bottom navigation bar (mobile) ─────────────────────────────────── */
+    .bottom-nav {
+      display:none; position:fixed; bottom:0; left:0; right:0;
+      height:58px; background:var(--surface); border-top:1px solid var(--border);
+      z-index:200; align-items:stretch; justify-content:space-around;
+      padding:0; box-shadow:0 -2px 14px rgba(27,79,122,0.12);
+    }
+    .bn-btn {
+      flex:1; display:flex; flex-direction:column; align-items:center;
+      justify-content:center; gap:2px; background:none; border:none;
+      color:var(--muted); font-size:9px; font-weight:700;
+      text-transform:uppercase; letter-spacing:.04em;
+      padding:6px 2px; border-radius:0; transition:color .15s, background .15s;
+      min-width:0;
+    }
+    .bn-btn .bn-icon { font-size:17px; line-height:1.2; }
+    .bn-btn.active { color:var(--accent); background:var(--accent-light); }
+    .bn-btn:active { background:var(--accent-light); }
+
+    /* ── Tablet (≤900px): Sidebar becomes a slide-in drawer ─────────────── */
+    @media (max-width:900px) {
+      :root { --sidebar-w:0px; }
+      .menu-btn { display:flex; }
+      .sidebar {
+        position:fixed; left:0; top:0; bottom:0; z-index:300;
+        transform:translateX(-110%);
+        transition:transform .28s cubic-bezier(.4,0,.2,1);
+        box-shadow:none; width:270px; max-height:100vh;
+        overflow-y:auto; border-right:1px solid var(--border);
+      }
+      .sidebar.sb-open {
+        transform:translateX(0);
+        box-shadow:4px 0 28px rgba(27,79,122,0.18);
+      }
+      .filter-bar { top:auto; position:relative; }
+      .kanban-board { grid-template-columns:repeat(3,minmax(190px,1fr)); }
+      .tl-head-name, .tl-row-name { width:160px; min-width:160px; }
+      .dash-gantt-name-col, .dash-gantt-row-name { width:140px; min-width:140px; }
+    }
+
+    /* ── Mobile (≤600px): Full mobile layout ────────────────────────────── */
+    @media (max-width:600px) {
+      /* Topbar */
+      .topbar { padding:0 12px; gap:8px; min-height:52px; height:52px; }
+      .topbar-brand { font-size:11px; }
+      .view-tabs { display:none; }
+      .add-task-top-btn .full { display:none; }
+      .add-task-top-btn .short { display:inline; }
+      .add-task-top-btn { padding:6px 12px; font-size:12px; }
+      .export-wrap { display:none; }
+      .sync-btn { display:none; }
+      .topbar-divider { display:none; }
+
+      /* Bottom nav */
+      .bottom-nav { display:flex; }
+      .main-content { padding-bottom:58px; }
+      .toast { bottom:74px; right:12px; }
+
+      /* Sidebar drawer width */
+      .sidebar { width:min(290px, 92vw); }
+
+      /* Filter bar */
+      .filter-bar { flex-wrap:wrap; gap:6px; padding:8px 12px; }
+      .filter-bar input[type=text] { min-width:0; flex:1 1 140px; font-size:13px; }
+      .filter-bar select { font-size:13px; }
+
+      /* View areas */
+      .view-area { padding:10px; }
+
+      /* Tracker table — horizontal scroll */
+      .tracker-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:10px; }
+      .tracker-table { min-width:540px; }
+
+      /* Kanban — single column scroll */
+      .kanban-board { grid-template-columns:minmax(260px,1fr); padding:10px; gap:10px; }
+      .kanban-view-wrap { padding:10px; }
+
+      /* Modal — full screen sheet */
+      .modal { width:100vw; max-height:96vh; border-radius:14px 14px 0 0; border:none; padding:20px 16px 24px; }
+      .modal-overlay { align-items:flex-end; padding:0; }
+      .form-grid { grid-template-columns:1fr; }
+      .form-full { grid-column:1; }
+
+      /* Timeline */
+      .tl-outer { padding:12px 10px 0; gap:10px; }
+      .tl-controls { flex-wrap:wrap; gap:6px; }
+      .tl-controls h2 { font-size:15px; }
+      .tl-head-name, .tl-row-name { width:110px; min-width:110px; font-size:11px; }
+      .dash-gantt-name-col, .dash-gantt-row-name { width:110px; min-width:110px; }
+
+      /* Budget footer */
+      .budget-cat-name { width:110px; }
+      .budget-pct { display:none; }
+      .budget-amt { width:76px; font-size:11px; }
+
+      /* Dashboard */
+      .dash-cols { flex-direction:column; }
+      .dash-col { min-width:0 !important; width:100% !important; }
+      .sb-quick-add { display:none; }
+    }
+
+    /* ── Small phone (≤380px) ────────────────────────────────────────────── */
+    @media (max-width:380px) {
+      .bn-btn .bn-label { display:none; }
+      .bn-btn { gap:0; }
+      .tl-head-name, .tl-row-name { width:80px; min-width:80px; }
+      .budget-cat-name { width:80px; }
+      .budget-amt { width:60px; font-size:10px; }
+      .kanban-board { grid-template-columns:minmax(230px,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Menu" title="Menu">☰</button>
+    <div class="topbar-brand" title="Coachability Marketing Project Plan"><span class="brand-full">Coachability Marketing Project Plan</span><span class="brand-short">Coachability</span></div>
+    <div class="topbar-divider"></div>
+    <div class="week-nav" id="weekNav" style="display:none">
+      <button onclick="shiftWeek(-1)">‹</button>
+      <span id="weekLabel"></span>
+      <button onclick="shiftWeek(1)">›</button>
+    </div>
+    <div class="topbar-right">
+      <div class="view-tabs">
+        <button class="view-tab" data-v="dashboard" onclick="setView('dashboard')">Dashboard</button>
+        <button class="view-tab" data-v="tracker" onclick="setView('tracker')">Tracker</button>
+        <button class="view-tab" data-v="kanban" onclick="setView('kanban')">Kanban</button>
+        <button class="view-tab" data-v="daily" onclick="setView('daily')">Daily</button>
+        <button class="view-tab" data-v="weekly" onclick="setView('weekly')">Weekly</button>
+        <button class="view-tab" data-v="timeline" onclick="setView('timeline')">Timeline</button>
+      </div>
+      <button class="add-task-top-btn" onclick="openTaskModal(null)" title="New task (N)"><span class="full">+ New Task</span><span class="short">+ New</span></button>
+      <div class="export-wrap">
+        <button class="sync-btn" onclick="toggleExportMenu()" title="Export"><span class="sync-label">Export ▾</span></button>
+        <div class="export-menu" id="exportMenu">
+          <button onclick="exportJSON();closeExportMenu()">JSON Backup</button>
+          <button onclick="exportCSV();closeExportMenu()">CSV Spreadsheet</button>
+          <button onclick="printReport();closeExportMenu()">Print Report</button>
+        </div>
+      </div>
+      <span class="fb-conn-dot" id="fbConnDot" title="Local only (Firebase not configured)"></span>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light / dark mode" style="border:none">
+        <span class="theme-toggle-icon" id="themeIcon">☀️</span>
+        <div class="theme-toggle-track"><div class="theme-toggle-thumb"></div></div>
+        <span class="theme-toggle-label" id="themeLabel">Light</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <div class="page-layout">
+    <div class="sidebar">
+
+      <!-- Quick Add -->
+      <div class="sb-quick-add">
+        <input type="text" id="quickAddInput" placeholder="＋ Quick add task… (Enter)" maxlength="120"
+          onkeydown="if(event.key==='Enter'&&this.value.trim()){quickAddTask(this.value);this.value='';}">
+      </div>
+
+      <div id="sbPanelsContainer">
+
+        <!-- Today's Focus -->
+        <div class="sb-panel sb-section" id="sidebarFocusSection" draggable="true">
+          <div class="panel-header sb-section-hdr" onclick="toggleSbPanel(event,'sidebarFocusSection')">
+            <span class="sb-grip" title="Drag to reorder">⠿</span>
+            <span>📌 Today&#39;s Focus</span>
+            <span class="sb-chevron">▾</span>
+          </div>
+          <div class="sb-panel-body"><div id="sidebarFocus"><div class="sb-empty">Loading…</div></div></div>
+        </div>
+
+        <!-- Overdue / At-Risk -->
+        <div class="sb-panel sb-section" id="sidebarOverdueSection" draggable="true">
+          <div class="panel-header sb-section-hdr" onclick="toggleSbPanel(event,'sidebarOverdueSection')">
+            <span class="sb-grip" title="Drag to reorder">⠿</span>
+            <span>🔴 Overdue</span>
+            <span class="sb-chevron">▾</span>
+          </div>
+          <div class="sb-panel-body"><div id="sidebarOverdue"></div></div>
+        </div>
+
+        <!-- Files & Links -->
+        <div class="sb-panel sb-section" id="sidebarLinksSection" draggable="true">
+          <div class="panel-header sb-section-hdr" onclick="toggleSbPanel(event,'sidebarLinksSection')">
+            <span class="sb-grip" title="Drag to reorder">⠿</span>
+            <span>🔗 Files &amp; Links</span>
+            <span class="sb-chevron">▾</span>
+          </div>
+          <div class="sb-panel-body"><div id="sidebarLinks"><div class="sb-empty">Loading…</div></div></div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="sb-section sb-cal-section" id="sidebarCalSection" draggable="true">
+          <div class="panel-header sb-section-hdr" onclick="toggleSbPanel(event,'sidebarCalSection')">
+            <span class="sb-grip" title="Drag to reorder">⠿</span>
+            <span>📅 Calendar</span>
+            <div class="sb-team-hdr-right">
+              <button onclick="event.stopPropagation();shiftCal(-1)" style="background:none;border:none;color:var(--muted);font-size:13px;padding:2px 4px;border-radius:4px;">‹</button>
+              <span id="calTitle" style="font-size:10px;font-weight:700;color:var(--text);white-space:nowrap;"></span>
+              <button onclick="event.stopPropagation();shiftCal(1)" style="background:none;border:none;color:var(--muted);font-size:13px;padding:2px 4px;border-radius:4px;">›</button>
+              <span class="sb-chevron">▾</span>
+            </div>
+          </div>
+          <div class="sb-panel-body">
+            <div class="mini-cal" style="margin-top:6px;">
+              <div class="mini-cal-grid" id="calGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team -->
+        <div class="sb-section sb-team-section" id="sidebarTeamSection" draggable="true">
+          <div class="panel-header sb-section-hdr" onclick="toggleSbPanel(event,'sidebarTeamSection')">
+            <span class="sb-grip" title="Drag to reorder">⠿</span>
+            <span>👥 Team</span>
+            <div class="sb-team-hdr-right">
+              <button onclick="event.stopPropagation();openTeamModal(null)" title="Add member">+</button>
+              <span class="sb-chevron">▾</span>
+            </div>
+          </div>
+          <div class="sb-panel-body" style="margin-top:8px;"><div id="teamList"></div></div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="main-content">
+      <div class="filter-bar" id="filterBar" style="display:none">
+        <input type="text" id="filterSearch" placeholder="Search tasks…" oninput="onFilterChange()">
+        <select id="filterStatus" onchange="onFilterChange()">
+          <option value="all">All Statuses</option>
+          <option value="todo">To Do</option>
+          <option value="inprogress">In Progress</option>
+          <option value="inreview">In Review / Pending</option>
+          <option value="blocked">Blocked</option>
+          <option value="completed">Completed</option>
+          <option value="archived">Archived</option>
+        </select>
+        <select id="filterPriority" onchange="onFilterChange()">
+          <option value="all">All Priorities</option>
+          <option value="high">High</option>
+          <option value="med">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="filterAssignedTo" onchange="onFilterChange()"><option value="all">All Assignees</option></select>
+        <select id="filterCategory" onchange="onFilterChange()"><option value="all">All Categories</option></select>
+        <select id="filterExpert" onchange="onFilterChange()">
+          <option value="all">Expert: All</option>
+          <option value="yes">Expert: Yes</option>
+          <option value="no">Expert: No</option>
+        </select>
+        <button class="filter-clear-btn" onclick="clearFilters()">✕ Clear</button>
+        <span class="filter-count" id="filterCount"></span>
+      </div>
+
+      <div id="activeFilters" class="active-filters" style="display:none"></div>
+
+      <div id="dashboardView" class="view-area" style="display:none"></div>
+      <div id="trackerView" class="view-area" style="display:none"></div>
+      <div id="kanbanView" class="view-area" style="display:none"></div>
+      <div id="dailyView" class="view-area" style="display:none"></div>
+      <div id="weeklyView" class="view-area" style="display:none"></div>
+      <div id="timelineView" style="display:none;padding:0;overflow:hidden;flex-direction:column;height:calc(100vh - 108px)"></div>
+    </div>
+  </div>
+
+  <!-- Task Modal -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h3 id="modalTitle">New Task</h3>
+        <button class="modal-close-btn" onclick="closeTaskModal()" title="Close">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-row form-full">
+          <label>Task Name *</label>
+          <input type="text" id="fTitle" placeholder="Describe the task…">
+        </div>
+        <div class="form-row">
+          <label>Status</label>
+          <select id="fStatus">
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="inreview">In Review / Pending</option>
+            <option value="blocked">Blocked</option>
+            <option value="completed">Completed</option>
+            <option value="archived">Archived</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Priority</label>
+          <select id="fPriority">
+            <option value="high">High</option>
+            <option value="med" selected="">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Assigned To</label>
+          <select id="fAssignedTo"><option value="">— Unassigned —</option></select>
+        </div>
+        <div class="form-row">
+          <label>Due Date</label>
+          <input type="date" id="fDueDate">
+        </div>
+        <div class="form-row form-full">
+          <button type="button" class="more-toggle" id="moreToggle" onclick="toggleMoreSection()" aria-expanded="false">
+            More details <span class="more-toggle-hint" id="moreToggleHint">category, dates, budget, links…</span>
+          </button>
+        </div>
+        <div class="form-row more-row">
+          <label>Category</label>
+          <select id="fCategorySelect" onchange="onCategorySelectChange(this)">
+            <option value="">— Select category —</option>
+            <option value="Research &amp; Analysis">Research &amp; Analysis</option>
+            <option value="Content Creation">Content Creation</option>
+            <option value="Admin">Admin</option>
+            <option value="Social Media">Social Media</option>
+            <option value="__existing_sep__" disabled>──────────</option>
+          </select>
+          <input type="text" id="fCategory" placeholder="Or type a custom category" autocomplete="off" style="margin-top:5px"><datalist id="categoryList"></datalist>
+        </div>
+        <div class="form-row more-row">
+          <label>Sub-Category</label>
+          <input type="text" id="fSubcategory" placeholder="e.g. Social Media">
+        </div>
+        <div class="form-row more-row">
+          <label>Start Date</label>
+          <input type="date" id="fStartDate">
+        </div>
+        <div class="form-row more-row">
+          <label>Expert Needed?</label>
+          <select id="fExpertNeeded">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </div>
+        <div class="form-row more-row">
+          <label>Estimated Budget</label>
+          <input type="number" id="fBudget" placeholder="0" min="0" step="0.01">
+        </div>
+        <div class="form-row more-row">
+          <label>Drive Link</label>
+          <input type="url" id="fDriveLink" placeholder="https://drive.google.com/…">
+        </div>
+        <div class="form-row form-full">
+          <label>Sub-tasks</label>
+          <div class="subtask-editor" id="subtaskEditor"></div>
+          <button class="subtask-add-btn" type="button" onclick="addSubtaskField()">+ Add sub-task</button>
+        </div>
+        <div class="form-row form-full">
+          <label>Notes / Comments</label>
+          <textarea id="fNotes" placeholder="Additional context, links, or details…"></textarea>
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeTaskModal()">Cancel</button>
+        <button class="btn-save" onclick="saveTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Modal -->
+  <div class="modal-overlay" id="teamModal">
+    <div class="modal">
+      <h3 id="teamModalTitle">Add Team Member</h3>
+      <div class="form-row">
+        <label>Full Name *</label>
+        <input type="text" id="tName" placeholder="e.g. Maria Santos">
+      </div>
+      <div class="form-row">
+        <label>Colour</label>
+        <div class="color-row" id="teamColorRow"></div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="closeTeamModal()">Cancel</button>
+        <button id="teamDeleteBtn" class="btn-danger" onclick="deleteTeamMember()" style="display:none">Delete</button>
+        <button class="btn-save" onclick="saveTeamMember()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal" style="width:min(380px,95vw)">
+      <h3 id="confirmTitle" style="color:var(--high)">Are you sure?</h3>
+      <p id="confirmMsg" style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:18px"></p>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="_confirmResolve(false)">Cancel</button>
+        <button class="btn-danger" id="confirmOk" onclick="_confirmResolve(true)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card detail popup modal -->
+  <div class="modal-overlay" id="cardModal" onclick="if(event.target===this)closeCardModal()">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h3 id="cardModalTitle" style="margin-bottom:0">Tasks</h3>
+        <button class="modal-close-btn" onclick="closeCardModal()">✕</button>
+      </div>
+      <div id="cardModalBody" style="max-height:62vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script>
+  'use strict';
+
+  // ─── Firebase Config ─────────────────────────────────────────────────────────
+  // Replace every PASTE_YOUR_..._HERE value with your Firebase project values.
+  // Leave them as-is to run in local-only mode (localStorage).
+  const FIREBASE_CONFIG = {
+    apiKey:            "AIzaSyA4tjXU8GCWkfL_JaJi_c81_pR2l0mFIs4",
+    authDomain:        "coachability-marketing-plan.firebaseapp.com",
+    databaseURL:       "https://coachability-marketing-plan-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId:         "coachability-marketing-plan",
+    storageBucket:     "coachability-marketing-plan.firebasestorage.app",
+    messagingSenderId: "759156766310",
+    appId:             "1:759156766310:web:e26ee9def6bf10cd4ddfa7"
+  };
+  const FB_READY = !Object.values(FIREBASE_CONFIG).some(v => v.startsWith('PASTE_'));
+  let db = null;
+  if (FB_READY) {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.database();
+    db.ref('.info/connected').on('value', snap => setConnIndicator(snap.val() === true));
+  } else {
+    // Show gold dot = local-only mode
+    document.addEventListener('DOMContentLoaded', () => {
+      const dot = document.getElementById('fbConnDot');
+      if (dot) { dot.classList.add('local'); dot.title = 'Local only — Firebase not configured'; }
+    });
+  }
+  function setConnIndicator(online) {
+    const dot = document.getElementById('fbConnDot');
+    if (!dot) return;
+    dot.className = 'fb-conn-dot ' + (online ? 'connected' : '');
+    dot.title = online ? 'Firebase: connected ✓' : 'Firebase: reconnecting…';
+  }
+
+  const TASK_KEY='wmt_tasks_v2', TEAM_KEY='wmt_team_v2',
+        OLD_TASK_KEY='cedrix_tasks_v1', OLD_PROJ_KEY='cedrix_projects_v1';
+
+  const TEAM_COLORS=['#6c8fff','#8f6cff','#cc5de8','#ff5f6d','#ffa94d','#69db7c','#22b8cf','#f783ac'];
+
+  const STATUS_META={
+    todo:      {label:'To Do',      color:'var(--s-todo)',      bg:'var(--s-todo-bg)'},
+    inprogress:{label:'In Progress',color:'var(--s-inprogress)',bg:'var(--s-inprogress-bg)'},
+    inreview:  {label:'In Review / Pending', color:'var(--s-inreview)', bg:'var(--s-inreview-bg)'},
+    blocked:   {label:'Blocked',    color:'var(--s-blocked)',   bg:'var(--s-blocked-bg)'},
+    completed: {label:'Completed',  color:'var(--s-completed)', bg:'var(--s-completed-bg)'},
+    archived:  {label:'Archived',   color:'var(--s-archived)',  bg:'var(--s-archived-bg)'},
+  };
+  const STATUS_ORDER=['todo','inprogress','inreview','blocked','completed','archived'];
+
+  const PRIORITY_META={
+    high:{label:'High',  color:'var(--high)',bg:'var(--high-bg)'},
+    med: {label:'Medium',color:'var(--med)', bg:'var(--med-bg)'},
+    low: {label:'Low',   color:'var(--low)', bg:'var(--low-bg)'},
+  };
+
+  const APP={
+    tasks:[],team:[],view:'dashboard',
+    filters:{search:'',status:'all',priority:'all',assignedTo:'all',category:'all',expert:'all'},
+    ui:{editTaskId:null,editTeamId:null,selTeamColor:TEAM_COLORS[0],weekOffset:0,
+        dailyDate:null,calYear:new Date().getFullYear(),calMonth:new Date().getMonth(),
+        draftSubtasks:[],dayFilterPri:'all'},
+  };
+
+  function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  function toDateStr(d){return d.toISOString().split('T')[0];}
+  function todayStr(){return toDateStr(new Date());}
+  function getWeekDates(){
+    const d=new Date();d.setHours(0,0,0,0);
+    const mon=new Date(d);
+    mon.setDate(d.getDate()-((d.getDay()+6)%7)+APP.ui.weekOffset*7);
+    return Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return x;});
+  }
+  let _confirmPromise=null;
+  function customConfirm(opts){
+    const{title='Are you sure?',message='This action cannot be undone.',okLabel='Delete',okColor='danger'}=opts||{};
+    document.getElementById('confirmTitle').textContent=title;
+    document.getElementById('confirmMsg').textContent=message;
+    const ok=document.getElementById('confirmOk');
+    ok.textContent=okLabel;
+    ok.className=okColor==='danger'?'btn-danger':'btn-save';
+    document.getElementById('confirmModal').classList.add('open');
+    setTimeout(()=>ok.focus(),60);
+    return new Promise(res=>{_confirmPromise=res;});
+  }
+  function _confirmResolve(val){
+    document.getElementById('confirmModal').classList.remove('open');
+    if(_confirmPromise){_confirmPromise(val);_confirmPromise=null;}
+  }
+
+  function showToast(msg,dur=2300,action){
+    const t=document.getElementById('toast');
+    t.innerHTML='';
+    const text=document.createElement('span');text.textContent=msg;t.appendChild(text);
+    if(action){
+      const btn=document.createElement('button');btn.className='toast-undo';btn.textContent=action.label||'Undo';
+      btn.onclick=()=>{action.fn();t.style.display='none';clearTimeout(t._timer);};
+      t.appendChild(btn);
+    }
+    t.style.display='flex';
+    clearTimeout(t._timer);t._timer=setTimeout(()=>t.style.display='none',dur);
+  }
+  function fmtDate(ds){
+    if(!ds)return'—';
+    const d=new Date(ds+'T00:00:00');
+    return d.toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric'});
+  }
+  function fmtBudget(v){
+    if(!v)return'—';
+    return'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+  }
+  function isOverdue(task){
+    return task.dueDate&&task.dueDate<todayStr()&&task.status!=='completed'&&task.status!=='archived';
+  }
+  function hexToRgb(hex){
+    const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+    return `rgb(${r},${g},${b})`;
+  }
+  function getMemberById(id){return APP.team.find(m=>m.id===id)||null;}
+  function getInitials(name){return name.trim().split(/\s+/).map(w=>w[0].toUpperCase()).slice(0,2).join('');}
+  function buildAvatarEl(memberId,small){
+    const m=getMemberById(memberId);const el=document.createElement('div');
+    el.className=small?'avatar-sm':'avatar';
+    if(m){el.textContent=m.initials;el.style.background=m.color;el.title=m.name;}
+    return el;
+  }
+  function buildStatusBadge(status,taskId){
+    const sm=STATUS_META[status]||STATUS_META.todo;
+    const el=document.createElement(taskId?'button':'span');
+    el.className='status-badge';
+    el.style.cssText=`background:${sm.bg};color:${sm.color};`;
+    const label=document.createElement('span');label.textContent=sm.label;el.appendChild(label);
+    if(taskId){
+      el.type='button';
+      el.setAttribute('aria-label',`Status: ${sm.label}. Click to change.`);
+      el.title='Change status';
+      const caret=document.createElement('span');caret.className='status-caret';caret.textContent='\u25BE';
+      el.appendChild(caret);
+      el.onclick=e=>{e.stopPropagation();openStatusPicker(el,taskId);};
+    }
+    return el;
+  }
+  function buildPriorityBadge(priority){
+    const pm=PRIORITY_META[priority]||PRIORITY_META.med;const el=document.createElement('span');
+    el.className='priority-badge';el.textContent=pm.label;
+    el.style.cssText=`background:${pm.bg};color:${pm.color};`;
+    return el;
+  }
+
+
+  // ─── Sidebar Panels ──────────────────────────────────────────────────────────
+  function quickAddTask(title){
+    if(!title||!title.trim())return;
+    const now=new Date().toISOString();
+    const task={
+      id:uid(), title:title.trim(),
+      category:'', subcategory:'',
+      status:'todo', priority:'med',
+      assignedTo:null, dueDate:todayStr(), startDate:'',
+      expertNeeded:false, estimatedBudget:0,
+      driveLink:'', notes:'', subtasks:[],
+      createdAt:now, updatedAt:now,
+    };
+    APP.tasks.push(task);
+    saveTasks(); populateFilterDropdowns(); render();
+    showToast('Task added ✓ — click to edit',3000,{label:'Edit',fn:()=>openTaskModal(task.id)});
+  }
+
+  function quickCompleteTask(id){
+    APP.tasks=APP.tasks.map(t=>t.id===id?{...t,status:'completed',updatedAt:new Date().toISOString()}:t);
+    saveTasks(); render(); showToast('Marked complete ✓');
+  }
+
+  function renderSidebarPanels(){
+    const today=todayStr();
+
+    // ── Today's Focus ──
+    const focusEl=document.getElementById('sidebarFocus');
+    if(focusEl){
+      const todayTasks=APP.tasks.filter(t=>t.dueDate===today&&!['completed','archived'].includes(t.status));
+      if(!todayTasks.length){
+        focusEl.innerHTML='<div class="sb-empty">All clear today ✓</div>';
+      } else {
+        focusEl.innerHTML='';
+        todayTasks.slice(0,5).forEach(t=>{
+          const item=document.createElement('div');item.className='sb-task-item';
+          const chk=document.createElement('button');chk.className='sb-check';chk.title='Mark complete';
+          chk.innerHTML='○';chk.onclick=()=>quickCompleteTask(t.id);
+          const lbl=document.createElement('span');lbl.className='sb-task-title';lbl.textContent=t.title;
+          lbl.onclick=()=>openTaskModal(t.id);
+          item.appendChild(chk);item.appendChild(lbl);focusEl.appendChild(item);
+        });
+        if(todayTasks.length>5){
+          const more=document.createElement('div');more.className='sb-empty';
+          more.style.paddingTop='6px';
+          more.textContent=`+${todayTasks.length-5} more due today`;
+          focusEl.appendChild(more);
+        }
+      }
+    }
+
+    // ── Files & Links ──
+    const linksSection=document.getElementById('sidebarLinksSection');
+    const linksEl=document.getElementById('sidebarLinks');
+    if(linksEl){
+      const linked=APP.tasks.filter(t=>t.driveLink&&t.driveLink.trim()&&t.status!=='archived');
+      if(!linked.length){
+        linksSection&&(linksSection.style.display='none');
+      } else {
+        linksSection&&(linksSection.style.display='');
+        linksEl.innerHTML='';
+        linked.forEach(t=>{
+          const url=t.driveLink.trim();
+          const isDrive=url.includes('drive.google.com')||url.includes('docs.google.com')||url.includes('sheets.google.com')||url.includes('slides.google.com');
+          const icon=isDrive?'📂':'🔗';
+          let domain='';
+          try{domain=new URL(url).hostname.replace('www.','').replace('docs.google.com','Google Docs').replace('drive.google.com','Google Drive').replace('sheets.google.com','Google Sheets').replace('slides.google.com','Google Slides');}catch(e){domain=url.slice(0,24);}
+          const item=document.createElement('div');item.className='sb-link-item';
+          item.innerHTML=`
+            <div class="sb-link-icon">${icon}</div>
+            <div class="sb-link-info">
+              <span class="sb-link-title" onclick="openTaskModal('${t.id}')" title="${t.title}">${t.title}</span>
+              <span class="sb-link-sub">${domain}</span>
+            </div>
+            <a class="sb-link-open" href="${url}" target="_blank" rel="noopener" title="Open link">↗</a>
+          `;
+          linksEl.appendChild(item);
+        });
+      }
+    }
+
+    // ── Overdue / At-Risk ──
+    const overdueSection=document.getElementById('sidebarOverdueSection');
+    const overdueEl=document.getElementById('sidebarOverdue');
+    const overdueTasks=APP.tasks.filter(t=>isOverdue(t)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+    if(overdueSection){
+      if(!overdueTasks.length){
+        overdueSection.style.display='none';
+      } else {
+        overdueSection.style.display='';
+        overdueEl.innerHTML='';
+        overdueTasks.slice(0,5).forEach(t=>{
+          const days=Math.max(1,Math.floor((new Date(today)-new Date(t.dueDate))/86400000));
+          const item=document.createElement('div');item.className='sb-task-item';
+          const badge=document.createElement('span');badge.className='sb-days-late';badge.textContent=days+'d';
+          const lbl=document.createElement('span');lbl.className='sb-task-title';lbl.textContent=t.title;
+          lbl.onclick=()=>openTaskModal(t.id);
+          item.appendChild(badge);item.appendChild(lbl);overdueEl.appendChild(item);
+        });
+        if(overdueTasks.length>5){
+          const more=document.createElement('div');more.className='sb-empty';more.style.paddingTop='6px';
+          more.textContent=`+${overdueTasks.length-5} more overdue`;
+          overdueEl.appendChild(more);
+        }
+      }
+    }
+
+  }
+
+
+  // ─── Sidebar Collapse & Drag-to-Reorder ──────────────────────────────────────
+  const SB_STATE_KEY='sb_state_v1';
+
+  function toggleSbPanel(e,id){
+    if(e.target.tagName==='BUTTON'||e.target.tagName==='A')return;
+    const sec=document.getElementById(id);if(!sec)return;
+    sec.classList.toggle('collapsed');
+    saveSidebarState();
+  }
+
+  function saveSidebarState(){
+    const c=document.getElementById('sbPanelsContainer');if(!c)return;
+    const secs=[...c.querySelectorAll('.sb-section[id]')];
+    const order=secs.map(s=>s.id);
+    const collapsed={};
+    secs.forEach(s=>{if(s.classList.contains('collapsed'))collapsed[s.id]=true;});
+    localStorage.setItem(SB_STATE_KEY,JSON.stringify({order,collapsed}));
+  }
+
+  function restoreSidebarState(){
+    const raw=localStorage.getItem(SB_STATE_KEY);if(!raw)return;
+    try{
+      const state=JSON.parse(raw);
+      const c=document.getElementById('sbPanelsContainer');if(!c)return;
+      if(state.order&&state.order.length){
+        state.order.forEach(id=>{
+          const el=document.getElementById(id);
+          if(el&&el.parentNode===c)c.appendChild(el);
+        });
+      }
+      if(state.collapsed){
+        Object.keys(state.collapsed).forEach(id=>{
+          const el=document.getElementById(id);
+          if(el)el.classList.add('collapsed');
+        });
+      }
+    }catch(e){}
+  }
+
+  function initSidebarDnD(){
+    const c=document.getElementById('sbPanelsContainer');if(!c)return;
+    let dragSrc=null;
+    let gripDown=false;
+
+    // Track whether a grip was the mousedown origin
+    c.addEventListener('mousedown',e=>{
+      gripDown=!!e.target.closest('.sb-grip');
+    });
+    document.addEventListener('mouseup',()=>{gripDown=false;});
+
+    c.addEventListener('dragstart',e=>{
+      if(!gripDown)return;                          // only drag from grip
+      const sec=e.target.closest('.sb-section');if(!sec)return;
+      dragSrc=sec;
+      sec.classList.add('sb-dragging');
+      e.dataTransfer.effectAllowed='move';
+      e.dataTransfer.setData('text/plain',sec.id);
+    });
+    c.addEventListener('dragend',()=>{
+      if(dragSrc)dragSrc.classList.remove('sb-dragging');
+      dragSrc=null;
+      saveSidebarState();
+    });
+    c.addEventListener('dragover',e=>{
+      e.preventDefault();
+      e.dataTransfer.dropEffect='move';
+      if(!dragSrc)return;
+      const target=e.target.closest('.sb-section');
+      if(!target||target===dragSrc)return;
+      // Live reorder: swap as soon as centre line is crossed
+      const rect=target.getBoundingClientRect();
+      if(e.clientY<rect.top+rect.height/2){
+        if(target.previousElementSibling!==dragSrc)c.insertBefore(dragSrc,target);
+      } else {
+        if(target.nextElementSibling!==dragSrc)c.insertBefore(dragSrc,target.nextElementSibling);
+      }
+    });
+    c.addEventListener('drop',e=>{
+      e.preventDefault();
+      saveSidebarState();
+    });
+  }
+
+  function saveTasks(){
+    localStorage.setItem(TASK_KEY,JSON.stringify(APP.tasks));
+    if(db) db.ref('tasks').set(APP.tasks);
+  }
+  function saveTeam(){
+    localStorage.setItem(TEAM_KEY,JSON.stringify(APP.team));
+    if(db) db.ref('team').set(APP.team);
+  }
+
+  function migrateFromOldSchema(){
+    if(localStorage.getItem('wmt_migrated_v2'))return;
+    const oldTasksRaw=localStorage.getItem(OLD_TASK_KEY);
+    if(!oldTasksRaw){localStorage.setItem('wmt_migrated_v2','1');return;}
+    const oldTasks=JSON.parse(oldTasksRaw||'[]');
+    const oldProjs=JSON.parse(localStorage.getItem(OLD_PROJ_KEY)||'[]');
+    const projMap={};oldProjs.forEach(p=>{projMap[p.id]=p.name;});
+    const now=new Date().toISOString();
+    const newTasks=oldTasks.map(t=>({
+      id:t.id||uid(),title:t.title||'',
+      category:t.projectId?(projMap[t.projectId]||''):'',subcategory:'',
+      status:t.done?'completed':'todo',priority:t.priority||'med',
+      assignedTo:null,dueDate:t.date||'',startDate:'',expertNeeded:false,
+      estimatedBudget:0,driveLink:'',notes:t.notes||'',
+      subtasks:(t.subtasks||[]).map(st=>({id:st.id||uid(),title:st.title,done:st.done})),
+      createdAt:now,updatedAt:now,
+    }));
+    const existingIds=APP.tasks.map(t=>t.id);
+    newTasks.forEach(t=>{if(!existingIds.includes(t.id))APP.tasks.push(t);});
+    saveTasks();localStorage.setItem('wmt_migrated_v2','1');
+  }
+
+  function applyFilters(list){
+    if(!list)list=APP.tasks;
+    const f=APP.filters;let r=list;
+    if(f.search){const q=f.search.toLowerCase();r=r.filter(t=>t.title.toLowerCase().includes(q)||(t.category||'').toLowerCase().includes(q)||(t.subcategory||'').toLowerCase().includes(q)||(t.notes||'').toLowerCase().includes(q));}
+    if(f.status!=='all')r=r.filter(t=>t.status===f.status);
+    if(f.priority!=='all')r=r.filter(t=>t.priority===f.priority);
+    if(f.assignedTo!=='all')r=r.filter(t=>t.assignedTo===f.assignedTo);
+    if(f.category!=='all')r=r.filter(t=>(t.category||'')===f.category);
+    if(f.expert!=='all')r=r.filter(t=>t.expertNeeded===(f.expert==='yes'));
+    return r;
+  }
+  function onFilterChange(){
+    APP.filters.search=document.getElementById('filterSearch').value;
+    APP.filters.status=document.getElementById('filterStatus').value;
+    APP.filters.priority=document.getElementById('filterPriority').value;
+    APP.filters.assignedTo=document.getElementById('filterAssignedTo').value;
+    APP.filters.category=document.getElementById('filterCategory').value;
+    APP.filters.expert=document.getElementById('filterExpert').value;
+    renderActiveFilters();render();
+  }
+  function clearFilters(){
+    APP.filters={search:'',status:'all',priority:'all',assignedTo:'all',category:'all',expert:'all'};
+    ['filterSearch','filterStatus','filterPriority','filterAssignedTo','filterCategory','filterExpert']
+      .forEach(id=>{const el=document.getElementById(id);if(el)el.value=el.tagName==='SELECT'?'all':'';});
+    renderActiveFilters();render();
+  }
+  function clearOneFilter(key){
+    const reset={search:'',status:'all',priority:'all',assignedTo:'all',category:'all',expert:'all'};
+    APP.filters[key]=reset[key];
+    const id={search:'filterSearch',status:'filterStatus',priority:'filterPriority',assignedTo:'filterAssignedTo',category:'filterCategory',expert:'filterExpert'}[key];
+    const el=document.getElementById(id);if(el)el.value=reset[key];
+    renderActiveFilters();render();
+  }
+  function renderActiveFilters(){
+    const bar=document.getElementById('activeFilters');if(!bar)return;
+    const f=APP.filters;
+    const filterViews=['tracker','kanban'];
+    if(!filterViews.includes(APP.view)){bar.style.display='none';return;}
+    const chips=[];
+    if(f.search) chips.push({key:'search',label:'Search',value:`“${f.search}”`});
+    if(f.status!=='all') chips.push({key:'status',label:'Status',value:(STATUS_META[f.status]||{label:f.status}).label});
+    if(f.priority!=='all') chips.push({key:'priority',label:'Priority',value:(PRIORITY_META[f.priority]||{label:f.priority}).label});
+    if(f.assignedTo!=='all'){const m=getMemberById(f.assignedTo);chips.push({key:'assignedTo',label:'Assignee',value:m?m.name:'Unknown'});}
+    if(f.category!=='all') chips.push({key:'category',label:'Category',value:f.category});
+    if(f.expert!=='all') chips.push({key:'expert',label:'Expert',value:f.expert==='yes'?'Yes':'No'});
+    if(!chips.length){bar.style.display='none';bar.innerHTML='';return;}
+    bar.style.display='flex';
+    bar.innerHTML=`<span class="active-filter-label">Active filters</span>`+
+      chips.map(c=>`<span class="active-filter-chip"><span><span style="color:var(--muted);font-weight:500">${c.label}:</span> ${esc(c.value)}</span><button onclick="clearOneFilter('${c.key}')" aria-label="Remove ${esc(c.label)} filter" title="Remove">×</button></span>`).join('')+
+      `<button class="active-filter-clear" onclick="clearFilters()">Clear all</button>`;
+  }
+  function populateFilterDropdowns(){
+    const fAss=document.getElementById('filterAssignedTo');const prev=fAss.value;
+    fAss.innerHTML='<option value="all">All Assignees</option>';
+    APP.team.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;fAss.appendChild(o);});
+    fAss.value=prev;
+    const fCat=document.getElementById('filterCategory');const prevCat=fCat.value;
+    const cats=[...new Set(APP.tasks.map(t=>t.category).filter(Boolean))].sort();
+    fCat.innerHTML='<option value="all">All Categories</option>';
+    cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;fCat.appendChild(o);});
+    fCat.value=prevCat;
+  }
+
+  function setView(v){
+    APP.view=v;
+    syncBottomNav(v);
+    document.querySelectorAll('.view-tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+    document.getElementById('weekNav').style.display=(v==='daily'||v==='weekly')?'flex':'none';
+    const filterViews=['tracker','kanban'];
+    document.getElementById('filterBar').style.display=filterViews.includes(v)?'flex':'none';
+    ['dashboard','tracker','kanban','daily','weekly','timeline'].forEach(name=>{
+      const el=document.getElementById(name+'View');if(!el)return;
+      el.style.display=v===name?(name==='timeline'?'flex':'block'):'none';
+    });
+    if(filterViews.includes(v))populateFilterDropdowns();
+    render();
+  }
+  function render(){
+    renderActiveFilters();
+    switch(APP.view){
+      case'dashboard':renderDashboard();break;
+      case'tracker':renderTracker();break;
+      case'kanban':renderKanban();break;
+      case'daily':renderDaily();break;
+      case'weekly':renderWeekly();break;
+      case'timeline':renderTimeline();break;
+    }
+    renderMiniCal();renderTeam();renderSidebarPanels();
+  }
+
+  // ─── Dashboard ──────────────────────────────────────────────────────────────
+  function renderDashboard(){
+    const wrap=document.getElementById('dashboardView');
+    const today=todayStr();const weekDates=getWeekDates();
+    const weekStart=toDateStr(weekDates[0]);const weekEnd=toDateStr(weekDates[6]);
+    const active=APP.tasks.filter(t=>['todo','inprogress','inreview'].includes(t.status));
+    const blocked=APP.tasks.filter(t=>t.status==='blocked');
+    const overdue=APP.tasks.filter(t=>isOverdue(t));
+    const thisWeek=APP.tasks.filter(t=>t.dueDate>=weekStart&&t.dueDate<=weekEnd&&!['completed','archived'].includes(t.status));
+    const totalBudget=APP.tasks.filter(t=>t.status!=='archived').reduce((s,t)=>s+(Number(t.estimatedBudget)||0),0);
+    const completed=APP.tasks.filter(t=>t.status==='completed');
+    const cards=[
+      {key:'open',     num:active.length,              label:'Open Tasks',   sub:'To Do + In Progress + In Review / Pending',color:'var(--accent)'},
+      {key:'blocked',  num:blocked.length,              label:'Blocked',      sub:'Requires immediate attention',              color:'var(--high)'},
+      {key:'overdue',  num:overdue.length,              label:'Overdue',      sub:'Past due date',                             color:'#ff8c69'},
+      {key:'week',     num:thisWeek.length,             label:'Due This Week',sub:`${fmtDate(weekStart)} – ${fmtDate(weekEnd)}`,color:'var(--med)'},
+      {key:'completed',num:completed.length,            label:'Completed',    sub:'All time',                                  color:'var(--low)'},
+      {key:'budget',   num:fmtBudget(totalBudget),      label:'Total Budget', sub:'Across all active tasks',                   color:'var(--gold)'},
+    ];
+    let html=`<div class="dash-header"><div><h2>Overview</h2><div class="dash-sub">${new Date().toLocaleDateString('en-SG',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div></div></div><div class="dash-cards">`;
+    cards.forEach(c=>{html+=`<div class="dash-card" style="border-top-color:${c.color}" onclick="openCardModal('${c.key}')"><div class="dash-card-num" style="color:${c.color}">${c.num}</div><div class="dash-card-label">${c.label}</div><div class="dash-card-sub">${c.sub}</div></div>`;});
+    html+='</div>';
+    const recent=[...APP.tasks].sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||'')).slice(0,8);
+    if(recent.length)html+=`<div class="dash-section-label">Recent Activity</div><div class="dash-recent" id="dashRecent"></div>`;
+    if(!APP.tasks.length)html+=`<div class="empty-state"><div class="e-icon">&#128203;</div>No tasks yet.<br><span style="font-size:12px">Press <kbd style="background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700">N</kbd> or click &quot;+ New Task&quot; to add one.</span></div>`;
+    html+=buildDashMiniGantt();
+    wrap.innerHTML=html;
+    const dashRecent=document.getElementById('dashRecent');
+    if(dashRecent){
+      recent.forEach(t=>{
+        const item=document.createElement('div');item.className='dash-recent-item';item.onclick=()=>openTaskModal(t.id);
+        const title=document.createElement('div');title.className='dash-recent-title';title.textContent=t.title;
+        const meta=document.createElement('div');meta.className='dash-recent-meta';
+        meta.appendChild(buildStatusBadge(t.status,t.id));meta.appendChild(buildPriorityBadge(t.priority));
+        if(t.assignedTo)meta.appendChild(buildAvatarEl(t.assignedTo,true));
+        if(t.dueDate){const dateEl=document.createElement('span');dateEl.style.cssText=`font-size:11px;color:${isOverdue(t)?'var(--high)':'var(--muted)'}`;dateEl.textContent=fmtDate(t.dueDate);meta.appendChild(dateEl);}
+        item.appendChild(title);item.appendChild(meta);dashRecent.appendChild(item);
+      });
+    }
+    // Scroll mini gantt so today is roughly centred
+    requestAnimationFrame(()=>{
+      const scr=document.querySelector('.dash-gantt-scroll');
+      if(scr){const todayPx=7*32;scr.scrollLeft=Math.max(0,todayPx-scr.clientWidth/3);}
+    });
+  }
+
+  // ─── Card popup modal ───────────────────────────────────────────────────────
+  function openCardModal(key){
+    const weekDates=getWeekDates();
+    const weekStart=toDateStr(weekDates[0]);const weekEnd=toDateStr(weekDates[6]);
+    let tasks,title,color,isBudget=false;
+    switch(key){
+      case'open':
+        tasks=APP.tasks.filter(t=>['todo','inprogress','inreview'].includes(t.status));
+        title='Open Tasks';color='var(--accent)';break;
+      case'blocked':
+        tasks=APP.tasks.filter(t=>t.status==='blocked');
+        title='Blocked Tasks';color='var(--high)';break;
+      case'overdue':
+        tasks=APP.tasks.filter(t=>isOverdue(t));
+        title='Overdue Tasks';color='#ff8c69';break;
+      case'week':
+        tasks=APP.tasks.filter(t=>t.dueDate>=weekStart&&t.dueDate<=weekEnd&&!['completed','archived'].includes(t.status));
+        title='Due This Week';color='var(--med)';break;
+      case'completed':
+        tasks=APP.tasks.filter(t=>t.status==='completed');
+        title='Completed Tasks';color='var(--low)';break;
+      case'budget':
+        tasks=APP.tasks.filter(t=>t.status!=='archived'&&Number(t.estimatedBudget)>0)
+               .sort((a,b)=>Number(b.estimatedBudget)-Number(a.estimatedBudget));
+        title='Budget Breakdown';color='var(--gold)';isBudget=true;break;
+      default:return;
+    }
+    const titleEl=document.getElementById('cardModalTitle');
+    const body=document.getElementById('cardModalBody');
+    titleEl.textContent=isBudget?title:`${title} (${tasks.length})`;
+    titleEl.style.color=color;
+    body.innerHTML='';
+    if(!tasks.length){
+      body.innerHTML=`<div class="empty-state" style="padding:32px 0"><div class="e-icon">✓</div>Nothing here yet.</div>`;
+    }else{
+      tasks.forEach(t=>{
+        const item=document.createElement('div');item.className='dash-recent-item';item.style.cursor='pointer';
+        item.onclick=()=>{closeCardModal();openTaskModal(t.id);};
+        const titleDiv=document.createElement('div');titleDiv.className='dash-recent-title';titleDiv.textContent=t.title;
+        const meta=document.createElement('div');meta.className='dash-recent-meta';
+        meta.appendChild(buildStatusBadge(t.status,t.id));
+        meta.appendChild(buildPriorityBadge(t.priority));
+        if(t.assignedTo)meta.appendChild(buildAvatarEl(t.assignedTo,true));
+        if(isBudget&&Number(t.estimatedBudget)>0){
+          const b=document.createElement('span');
+          b.style.cssText='font-size:12px;font-weight:700;color:var(--gold);white-space:nowrap';
+          b.textContent=fmtBudget(Number(t.estimatedBudget));meta.appendChild(b);
+        }
+        if(t.dueDate){
+          const d=document.createElement('span');
+          d.style.cssText=`font-size:11px;color:${isOverdue(t)?'var(--high)':'var(--muted)'}`;
+          d.textContent=fmtDate(t.dueDate);meta.appendChild(d);
+        }
+        item.appendChild(titleDiv);item.appendChild(meta);body.appendChild(item);
+      });
+    }
+    document.getElementById('cardModal').classList.add('open');
+  }
+  function closeCardModal(){document.getElementById('cardModal').classList.remove('open');}
+
+  // ─── Dashboard Mini Gantt ────────────────────────────────────────────────────
+  function buildDashMiniGantt(){
+    const DG_COL_W=32, DG_DAYS=28;
+    const today=new Date();today.setHours(0,0,0,0);
+    const tdStr=tlDateStr(today);
+    const dgStart=new Date(today);dgStart.setDate(today.getDate()-7);
+    const dates=Array.from({length:DG_DAYS},(_,i)=>{const d=new Date(dgStart);d.setDate(dgStart.getDate()+i);return d;});
+    const winStart=tlDateStr(dgStart);const winEnd=tlDateStr(dates[DG_DAYS-1]);
+    const totalW=DG_DAYS*DG_COL_W;
+    const todayOffset=tlDaysBetween(dgStart,today);
+
+    const eligible=APP.tasks
+      .filter(t=>(t.startDate||t.dueDate)&&t.status!=='archived')
+      .filter(t=>{const s=t.startDate||t.dueDate;const e=t.dueDate||t.startDate;return s<=winEnd&&e>=winStart;})
+      .sort((a,b)=>(a.startDate||a.dueDate).localeCompare(b.startDate||b.dueDate))
+      .slice(0,14);
+
+    if(!eligible.length){
+      return`<div class="dash-gantt-section">
+        <div class="dash-gantt-section-label">Upcoming Timeline</div>
+        <div class="dash-gantt"><div class="dash-gantt-empty">&#128197; No tasks with dates in this window. Add a start or due date to any task to see it here &#8212; or switch to the <strong>Timeline</strong> tab for the full Gantt view.</div></div>
+      </div>`;
+    }
+
+    const DOW=['S','M','T','W','T','F','S'];
+    const headCells=dates.map(d=>{
+      const isT=tlDateStr(d)===tdStr;const isWE=d.getDay()===0||d.getDay()===6;
+      return`<div class="dash-gantt-day${isT?' is-today':''}${isWE?' is-weekend':''}" style="width:${DG_COL_W}px"><span class="dg-dow">${DOW[d.getDay()]}</span><span class="dg-day-num">${d.getDate()}</span></div>`;
+    }).join('');
+
+    const todayLine=(todayOffset>=0&&todayOffset<DG_DAYS)
+      ?`<div class="dash-gantt-today-line" style="left:${170+todayOffset*DG_COL_W+Math.floor(DG_COL_W/2)}px"></div>`:'' ;
+
+    const colBgs=dates.map((d,i)=>{
+      const isT=tlDateStr(d)===tdStr;const isWE=d.getDay()===0||d.getDay()===6;
+      return`<div class="dash-gantt-col-bg${isT?' is-today':''}${isWE?' is-weekend':''}" style="left:${i*DG_COL_W}px;width:${DG_COL_W}px"></div>`;
+    }).join('');
+
+    const rowsHTML=eligible.map(t=>{
+      const sm=STATUS_META[t.status]||STATUS_META.todo;
+      const s=t.startDate?tlParseDate(t.startDate):tlParseDate(t.dueDate);
+      const e=t.dueDate?tlParseDate(t.dueDate):tlParseDate(t.startDate);
+      const rawLeft=tlDaysBetween(dgStart,s)*DG_COL_W;
+      const leftPx=Math.max(0,rawLeft);
+      const rawW=(tlDaysBetween(s,e)+1)*DG_COL_W;
+      const maxW=totalW-leftPx;
+      const widthPx=Math.min(Math.max(DG_COL_W,rawW),maxW);
+      const overdue=e<today&&t.status!=='completed'&&t.status!=='archived';
+      return`<div class="dash-gantt-row">
+        <div class="dash-gantt-row-name" title="${esc(t.title)}"><span class="dash-gantt-row-name-text">${esc(t.title)}</span></div>
+        <div class="dash-gantt-track" style="width:${totalW}px">${colBgs}
+          <div class="dash-gantt-bar" onclick="openTaskModal('${t.id}')" title="${esc(t.title)} &#8212; click to edit"
+            style="left:${leftPx}px;width:${widthPx}px;background:${sm.color};${overdue?'outline:2px solid #E05565;outline-offset:-2px;':''}">
+            ${esc(t.title)}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    return`<div class="dash-gantt-section">
+      <div class="dash-gantt-section-label">Upcoming Timeline <span class="dash-gantt-hint">4-week rolling view &middot; click a bar to edit &middot; full Gantt in Timeline tab</span></div>
+      <div class="dash-gantt">
+        <div class="dash-gantt-scroll">
+          <div class="dash-gantt-inner" style="min-width:${170+totalW}px;position:relative">
+            ${todayLine}
+            <div class="dash-gantt-head">
+              <div class="dash-gantt-name-col">Task</div>
+              <div class="dash-gantt-dates">${headCells}</div>
+            </div>
+            ${rowsHTML}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ─── Tracker Table ──────────────────────────────────────────────────────────
+  const TRACKER_COLS=[
+    {key:'title',       label:'Task Name',    always:true,  defaultOn:true},
+    {key:'status',      label:'Status',                     defaultOn:true},
+    {key:'priority',    label:'Priority',                   defaultOn:true},
+    {key:'assignedTo',  label:'Assigned To',                defaultOn:true},
+    {key:'dueDate',     label:'Due Date',                   defaultOn:true},
+    {key:'category',    label:'Category',                   defaultOn:false},
+    {key:'subcategory', label:'Sub-Category',               defaultOn:false},
+    {key:'startDate',   label:'Start Date',                 defaultOn:false},
+    {key:'expert',      label:'Expert?',                    defaultOn:false},
+    {key:'budget',      label:'Budget',                     defaultOn:false},
+    {key:'driveLink',   label:'Drive',                      defaultOn:false},
+    {key:'notes',       label:'Notes',                      defaultOn:false},
+    {key:'actions',     label:'',             always:true,  defaultOn:true},
+  ];
+  function loadTrackerColPrefs(){
+    try{
+      const saved=JSON.parse(localStorage.getItem('wmt_tracker_cols')||'null');
+      if(saved&&typeof saved==='object')return saved;
+    }catch{}
+    const o={};TRACKER_COLS.forEach(c=>o[c.key]=c.defaultOn);return o;
+  }
+  function saveTrackerColPrefs(){localStorage.setItem('wmt_tracker_cols',JSON.stringify(APP.ui.trackerCols));}
+  function renderTrackerCell(col,t){
+    const member=t.assignedTo?getMemberById(t.assignedTo):null;
+    const pm=PRIORITY_META[t.priority]||PRIORITY_META.med;
+    switch(col.key){
+      case'title':return`<td class="col-title"><span class="cell-text" title="${esc(t.title)}">${esc(t.title)}</span></td>`;
+      case'category':return`<td><span class="cell-text" title="${esc(t.category)}">${esc(t.category)||'—'}</span></td>`;
+      case'subcategory':return`<td><span class="cell-text" title="${esc(t.subcategory)}">${esc(t.subcategory)||'—'}</span></td>`;
+      case'status':return`<td data-status-cell="1"></td>`;
+      case'priority':return`<td><span class="priority-badge" style="background:${pm.bg};color:${pm.color}">${pm.label}</span></td>`;
+      case'assignedTo':return`<td>${member?`<span style="display:inline-flex;align-items:center;gap:5px"><div class="avatar-sm" style="background:${member.color}">${esc(member.initials)}</div><span style="font-size:11px;color:var(--text2)">${esc(member.name)}</span></span>`:'<span style="color:var(--muted);font-size:11px">—</span>'}</td>`;
+      case'dueDate':return`<td style="color:${isOverdue(t)?'var(--high)':'var(--text2)'}">${fmtDate(t.dueDate)}</td>`;
+      case'startDate':return`<td style="color:var(--text2)">${fmtDate(t.startDate)}</td>`;
+      case'expert':return`<td>${t.expertNeeded?'<span class="expert-yes">Yes</span>':'<span style="color:var(--muted)">—</span>'}</td>`;
+      case'budget':return`<td class="budget-val" style="color:var(--text2)">${fmtBudget(t.estimatedBudget)}</td>`;
+      case'driveLink':return`<td>${t.driveLink?`<a class="drive-link" href="${esc(t.driveLink)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ View</a>`:'<span style="color:var(--muted)">—</span>'}</td>`;
+      case'notes':return`<td class="col-notes"><span class="cell-text" title="${esc(t.notes)}">${esc(t.notes)||'—'}</span></td>`;
+      case'actions':return`<td><div class="action-cell"><button class="tbl-btn" data-edit="${t.id}" title="Edit">✎</button><button class="tbl-btn del" data-del="${t.id}" title="Delete">✕</button></div></td>`;
+    }
+    return'<td></td>';
+  }
+
+  // ─── Budget Summary Footer ───────────────────────────────────────────────────
+  function renderBudgetFooter(tasks, container){
+    const withBudget=tasks.filter(t=>Number(t.estimatedBudget)>0&&t.status!=='archived');
+    if(!withBudget.length)return; // nothing to show
+
+    const total=withBudget.reduce((s,t)=>s+Number(t.estimatedBudget),0);
+
+    // Group by category
+    const catMap={};
+    withBudget.forEach(t=>{
+      const cat=t.category&&t.category.trim()||'__none__';
+      catMap[cat]=(catMap[cat]||0)+Number(t.estimatedBudget);
+    });
+
+    // Sort by amount desc
+    const cats=Object.entries(catMap).sort((a,b)=>b[1]-a[1]);
+
+    // Bar colours — cycle through accent palette
+    const COLOURS=['var(--accent)','var(--gold)','var(--low)','var(--med)','var(--s-inreview)','var(--s-pending, var(--s-inreview))','var(--high)','var(--s-todo)'];
+
+    let rowsHTML='';
+    let colIdx=0;
+    cats.forEach(([cat,amt])=>{
+      if(cat==='__none__')return; // handled separately
+      const pct=total>0?Math.round(amt/total*100):0;
+      const count=withBudget.filter(t=>(t.category&&t.category.trim())||'__none__'===cat).length;
+      const color=COLOURS[colIdx%COLOURS.length];colIdx++;
+      rowsHTML+=`
+        <div class="budget-row">
+          <span class="budget-cat-name" title="${cat}">${cat}<span>(${withBudget.filter(t=>(t.category||'').trim()===cat).length})</span></span>
+          <div class="budget-bar-wrap"><div class="budget-bar" style="width:${pct}%;background:${color}"></div></div>
+          <span class="budget-pct">${pct}%</span>
+          <span class="budget-amt">${fmtBudget(amt)}</span>
+        </div>`;
+    });
+
+    // Uncategorised
+    const uncatAmt=catMap['__none__']||0;
+    const uncatNote=uncatAmt>0?`<div class="budget-uncategorised">+ ${fmtBudget(uncatAmt)} across ${withBudget.filter(t=>!t.category||!t.category.trim()).length} task(s) with no category</div>`:'';
+
+    const el=document.createElement('div');
+    el.className='budget-footer';
+    el.innerHTML=`
+      <div class="budget-footer-hdr">
+        <div class="budget-footer-hdr-left">
+          <span class="budget-footer-title">💰 Budget by Category</span>
+          <span style="font-size:10px;color:var(--muted)">${withBudget.length} task${withBudget.length!==1?'s':''}</span>
+        </div>
+        <span class="budget-footer-total">${fmtBudget(total)}</span>
+      </div>
+      <div class="budget-rows">${rowsHTML}</div>
+      ${uncatNote}
+      <div class="budget-footer-note">Excludes archived tasks · click any task row to edit its budget</div>`;
+    container.appendChild(el);
+  }
+
+  function renderTracker(){
+    if(!APP.ui.trackerCols)APP.ui.trackerCols=loadTrackerColPrefs();
+    const wrap=document.getElementById('trackerView');
+    const tasks=applyFilters(APP.tasks);
+    const fc=document.getElementById('filterCount');
+    if(fc)fc.textContent=`${tasks.length} of ${APP.tasks.length} task${APP.tasks.length!==1?'s':''}`;
+    const activeCols=TRACKER_COLS.filter(c=>c.always||APP.ui.trackerCols[c.key]);
+    const visibleCount=activeCols.filter(c=>!c.always).length;
+    const totalToggleable=TRACKER_COLS.filter(c=>!c.always).length;
+    let html=`<div class="tracker-header">
+      <h2>Coachability Marketing Project Plan</h2>
+      <div class="tracker-header-actions">
+        <div class="cols-wrap-rel">
+          <button class="cols-btn" onclick="toggleColsPopover(event)">⚙ Columns <span style="color:var(--muted);font-weight:500">${visibleCount}/${totalToggleable}</span></button>
+          <div class="cols-popover" id="colsPopover" style="display:none">
+            <div class="cols-popover-header"><span>Show columns</span><button onclick="resetTrackerCols()">Reset</button></div>
+            ${TRACKER_COLS.filter(c=>!c.always).map(c=>`<label><input type="checkbox" data-col="${c.key}" ${APP.ui.trackerCols[c.key]?'checked':''} onchange="onColToggle('${c.key}',this.checked)"/>${c.label}</label>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+    if(!tasks.length){wrap.innerHTML=html+`<div class="tracker-empty"><div class="e-icon" style="font-size:28px;margin-bottom:8px">📊</div>No tasks match your filters.</div>`;return;}
+    const ths=activeCols.map(c=>`<th>${c.label}</th>`).join('');
+    html+=`<div class="tracker-wrap"><table class="tracker-table"><thead><tr>${ths}</tr></thead><tbody id="trackerBody"></tbody></table></div>`;
+    wrap.innerHTML=html;
+    const tbody=document.getElementById('trackerBody');
+    tbody.addEventListener('click',e=>{
+      const editBtn=e.target.closest('[data-edit]');const delBtn=e.target.closest('[data-del]');const row=e.target.closest('tr[data-id]');
+      if(editBtn){e.stopPropagation();openTaskModal(editBtn.dataset.edit);return;}
+      if(delBtn){e.stopPropagation();deleteTask(delBtn.dataset.del);return;}
+      if(row&&!e.target.closest('.status-badge')&&!e.target.closest('.action-cell'))openTaskModal(row.dataset.id);
+    });
+    const fragment=document.createDocumentFragment();
+    tasks.forEach(t=>{
+      const tr=document.createElement('tr');tr.dataset.id=t.id;tr.className='status-'+t.status;
+      tr.innerHTML=activeCols.map(c=>renderTrackerCell(c,t)).join('');
+      const statusCell=tr.querySelector('[data-status-cell]');
+      if(statusCell)statusCell.appendChild(buildStatusBadge(t.status,t.id));
+      fragment.appendChild(tr);
+    });
+    tbody.appendChild(fragment);
+    renderBudgetFooter(tasks, wrap);
+  }
+  function toggleColsPopover(e){
+    e.stopPropagation();
+    const p=document.getElementById('colsPopover');if(!p)return;
+    const open=p.style.display==='block';
+    p.style.display=open?'none':'block';
+    if(!open)setTimeout(()=>document.addEventListener('click',_outsideClickCols),0);
+  }
+  function _outsideClickCols(e){
+    if(!e.target.closest('#colsPopover')&&!e.target.closest('.cols-btn')){
+      const p=document.getElementById('colsPopover');if(p)p.style.display='none';
+      document.removeEventListener('click',_outsideClickCols);
+    }
+  }
+  function onColToggle(key,on){APP.ui.trackerCols[key]=on;saveTrackerColPrefs();renderTracker();}
+  function resetTrackerCols(){
+    APP.ui.trackerCols={};TRACKER_COLS.forEach(c=>APP.ui.trackerCols[c.key]=c.defaultOn);
+    saveTrackerColPrefs();renderTracker();
+  }
+
+  // ─── Kanban ─────────────────────────────────────────────────────────────────
+  function renderKanban(){
+    const wrap=document.getElementById('kanbanView');const tasks=applyFilters(APP.tasks);
+    const fc=document.getElementById('filterCount');
+    if(fc)fc.textContent=`${tasks.length} of ${APP.tasks.length} task${APP.tasks.length!==1?'s':''}`;
+    wrap.innerHTML=`<div class="kanban-header"><h2>Kanban Board</h2></div><div class="kanban-board" id="kanbanBoard"></div>`;
+    const board=document.getElementById('kanbanBoard');
+    STATUS_ORDER.forEach(status=>{
+      const sm=STATUS_META[status];const colTasks=tasks.filter(t=>t.status===status);
+      const col=document.createElement('div');col.className='kanban-col';col.dataset.status=status;
+      const hdr=document.createElement('div');hdr.className='kanban-col-header';
+      hdr.innerHTML=`<div class="kanban-col-accent" style="background:${sm.color}"></div><div class="kanban-col-label" style="color:${sm.color}">${sm.label}</div><div class="kanban-col-count">${colTasks.length}</div>`;
+      col.appendChild(hdr);
+      const body=document.createElement('div');body.className='kanban-col-body';
+      colTasks.forEach(t=>{
+        const card=document.createElement('div');card.className='kanban-card';card.draggable=true;card.dataset.id=t.id;card.onclick=()=>openTaskModal(t.id);
+        const cardTop=document.createElement('div');cardTop.className='kanban-card-top';
+        const title=document.createElement('div');title.className='kanban-card-title';title.textContent=t.title;
+        const delBtn=document.createElement('button');delBtn.className='kanban-card-del';delBtn.title='Delete task';delBtn.innerHTML='&#10005;';
+        delBtn.onclick=(e)=>{e.stopPropagation();deleteTask(t.id);};
+        cardTop.appendChild(title);cardTop.appendChild(delBtn);
+        const meta=document.createElement('div');meta.className='kanban-card-meta';
+        meta.appendChild(buildPriorityBadge(t.priority));
+        if(t.assignedTo)meta.appendChild(buildAvatarEl(t.assignedTo,true));
+        if(t.dueDate){const dateEl=document.createElement('span');dateEl.className='kanban-card-date'+(isOverdue(t)?' overdue':'');dateEl.textContent=fmtDate(t.dueDate);meta.appendChild(dateEl);}
+        if(t.category){const catEl=document.createElement('span');catEl.className='task-category-tag';catEl.textContent=t.category;meta.appendChild(catEl);}
+        card.appendChild(cardTop);card.appendChild(meta);body.appendChild(card);
+      });
+      const addLnk=document.createElement('div');addLnk.className='kanban-add';addLnk.textContent='+ Add task';
+      addLnk.onclick=()=>{openTaskModal(null);setTimeout(()=>{document.getElementById('fStatus').value=status;},60);};
+      body.appendChild(addLnk);col.appendChild(body);board.appendChild(col);
+    });
+    initKanbanDnD(board);
+  }
+
+
+  // ─── Kanban Drag-and-Drop ────────────────────────────────────────────────────
+  function initKanbanDnD(board){
+    let dragId=null;
+    let ph=null; // placeholder element
+
+    function getPlaceholder(){
+      if(!ph){ph=document.createElement('div');ph.className='kn-placeholder';}
+      return ph;
+    }
+    function clearPlaceholder(){
+      if(ph&&ph.parentNode)ph.parentNode.removeChild(ph);
+    }
+    function clearHighlights(){
+      board.querySelectorAll('.kanban-col-body').forEach(b=>b.classList.remove('kn-drag-over'));
+    }
+
+    board.addEventListener('dragstart',e=>{
+      const card=e.target.closest('.kanban-card[draggable]');
+      if(!card)return;
+      dragId=card.dataset.id;
+      // Delay class add so ghost image shows normal card
+      requestAnimationFrame(()=>card.classList.add('kn-dragging'));
+      e.dataTransfer.effectAllowed='move';
+      e.dataTransfer.setData('text/plain',dragId);
+    });
+
+    board.addEventListener('dragend',e=>{
+      const card=e.target.closest('.kanban-card');
+      if(card)card.classList.remove('kn-dragging');
+      clearPlaceholder(); clearHighlights();
+      dragId=null;
+    });
+
+    board.addEventListener('dragover',e=>{
+      e.preventDefault();
+      if(!dragId)return;
+      const body=e.target.closest('.kanban-col-body');
+      if(!body)return;
+      e.dataTransfer.dropEffect='move';
+      clearHighlights();
+      body.classList.add('kn-drag-over');
+      // Insert placeholder before the + Add task link
+      const addLink=body.querySelector('.kanban-add');
+      const p=getPlaceholder();
+      if(p.parentNode!==body)body.insertBefore(p,addLink||null);
+    });
+
+    board.addEventListener('dragleave',e=>{
+      if(!board.contains(e.relatedTarget)){
+        clearHighlights(); clearPlaceholder();
+      }
+    });
+
+    board.addEventListener('drop',e=>{
+      e.preventDefault();
+      if(!dragId)return;
+      const body=e.target.closest('.kanban-col-body');
+      if(!body)return;
+      const newStatus=body.closest('.kanban-col').dataset.status;
+      if(!newStatus)return;
+      const task=APP.tasks.find(t=>t.id===dragId);
+      if(task&&task.status!==newStatus){
+        APP.tasks=APP.tasks.map(t=>t.id===dragId
+          ?{...t,status:newStatus,updatedAt:new Date().toISOString()}:t);
+        saveTasks();
+        const sm=STATUS_META[newStatus]||{label:newStatus};
+        showToast('Moved to '+sm.label+' ✓');
+      }
+      dragId=null;
+      renderKanban();
+    });
+  }
+
+  // ─── Daily View ─────────────────────────────────────────────────────────────
+  function renderDaily(){
+    const dateStr=APP.ui.dailyDate;const d=new Date(dateStr+'T00:00:00');
+    const isToday=dateStr===todayStr();
+    const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const wrap=document.getElementById('dailyView');
+    let list=APP.tasks.filter(t=>t.dueDate===dateStr);
+    if(APP.ui.dayFilterPri!=='all')list=list.filter(t=>t.priority===APP.ui.dayFilterPri);
+    const todo=list.filter(t=>!['completed','archived'].includes(t.status));
+    const done=list.filter(t=>t.status==='completed');
+    wrap.innerHTML=`<div class="day-header"><div><h2>${isToday?'Today':dayNames[d.getDay()]}</h2><div class="date-sub">${d.toLocaleDateString('en-SG',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div></div><button class="add-task-btn" onclick="openTaskModal(null)">+ Add Task</button></div>
+      <div class="day-filter-bar">
+        <button class="filter-chip${APP.ui.dayFilterPri==='all'?' active':''}" onclick="setDayFilter(this,'all')">All</button>
+        <button class="filter-chip high${APP.ui.dayFilterPri==='high'?' active':''}" onclick="setDayFilter(this,'high')">High</button>
+        <button class="filter-chip med${APP.ui.dayFilterPri==='med'?' active':''}" onclick="setDayFilter(this,'med')">Medium</button>
+        <button class="filter-chip low${APP.ui.dayFilterPri==='low'?' active':''}" onclick="setDayFilter(this,'low')">Low</button>
+      </div><div class="task-list" id="taskList"></div>`;
+    const taskList=document.getElementById('taskList');
+    if(!list.length){taskList.innerHTML=`<div class="empty-state"><div class="e-icon">&#128197;</div>No tasks due on this day.<br><span style="font-size:12px">Click "+ Add Task" to schedule one.</span></div>`;return;}
+    todo.sort((a,b)=>{const po={high:0,med:1,low:2};return(po[a.priority]||1)-(po[b.priority]||1);});
+    todo.forEach(t=>taskList.appendChild(buildTaskCard(t)));
+    if(done.length){const sep=document.createElement('div');sep.className='section-sep';sep.textContent=`Completed (${done.length})`;taskList.appendChild(sep);done.forEach(t=>taskList.appendChild(buildTaskCard(t)));}
+  }
+  function setDayFilter(el,f){APP.ui.dayFilterPri=f;renderDaily();}
+
+  function buildTaskCard(t){
+    const card=document.createElement('div');const isComp=t.status==='completed';const isArch=t.status==='archived';
+    card.className=`task-card${isComp?' is-completed':''}${isArch?' is-archived':''}`;
+    const check=document.createElement('div');check.className='task-check'+(isComp?' checked':'');
+    check.title=isComp?'Mark incomplete':'Mark complete';check.onclick=()=>quickToggleComplete(t.id);card.appendChild(check);
+    const body=document.createElement('div');body.className='task-body';
+    const title=document.createElement('div');title.className='task-title';title.textContent=t.title;body.appendChild(title);
+    const meta=document.createElement('div');meta.className='task-meta';
+    meta.appendChild(buildStatusBadge(t.status,t.id));meta.appendChild(buildPriorityBadge(t.priority));
+    if(t.category){const ct=document.createElement('span');ct.className='task-category-tag';ct.textContent=t.category;meta.appendChild(ct);}
+    if(t.assignedTo)meta.appendChild(buildAvatarEl(t.assignedTo,true));
+    body.appendChild(meta);
+    if(t.notes){const notes=document.createElement('div');notes.className='task-notes';notes.textContent=t.notes;body.appendChild(notes);}
+    if(t.subtasks&&t.subtasks.length){
+      const doneCount=t.subtasks.filter(s=>s.done).length;const total=t.subtasks.length;const pct=Math.round(doneCount/total*100);
+      const stList=document.createElement('div');stList.className='subtask-list';
+      t.subtasks.forEach(st=>{
+        const item=document.createElement('div');item.className='subtask-item';
+        const chk=document.createElement('div');chk.className='subtask-check'+(st.done?' checked':'');chk.onclick=e=>{e.stopPropagation();toggleSubtask(t.id,st.id);};
+        const lbl=document.createElement('span');lbl.className='subtask-label'+(st.done?' done':'');lbl.textContent=st.title;
+        item.appendChild(chk);item.appendChild(lbl);stList.appendChild(item);
+      });
+      body.appendChild(stList);
+      const prog=document.createElement('div');prog.className='subtask-progress';
+      prog.innerHTML=`<div class="subtask-prog-bar"><div class="subtask-prog-fill" style="width:${pct}%"></div></div><span>${doneCount}/${total}</span>`;
+      body.appendChild(prog);
+    }
+    card.appendChild(body);
+    const actions=document.createElement('div');actions.className='task-actions';
+    const editBtn=document.createElement('button');editBtn.className='task-action-btn';editBtn.textContent='✏';editBtn.title='Edit';editBtn.onclick=()=>openTaskModal(t.id);
+    const delBtn=document.createElement('button');delBtn.className='task-action-btn del';delBtn.textContent='✕';delBtn.title='Delete';delBtn.onclick=()=>deleteTask(t.id);
+    actions.appendChild(editBtn);actions.appendChild(delBtn);card.appendChild(actions);
+    return card;
+  }
+
+  // ─── Weekly View ────────────────────────────────────────────────────────────
+  function renderWeekly(){
+    const days=getWeekDates();const today=todayStr();const wrap=document.getElementById('weeklyView');
+    const dows=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    wrap.innerHTML=`<div class="day-header"><h2>Week Overview</h2><button class="add-task-btn" onclick="openTaskModal(null)">+ Add Task</button></div><div class="weekly-grid" id="weeklyGrid"></div>`;
+    const grid=document.getElementById('weeklyGrid');
+    days.forEach((d,i)=>{
+      const ds=toDateStr(d);const col=document.createElement('div');col.className='week-col'+(ds===today?' today-col':'');
+      const hdr=document.createElement('div');hdr.className='week-col-header';
+      hdr.innerHTML=`<div class="dow">${dows[i]}</div><div class="dom">${d.getDate()}</div>`;
+      col.appendChild(hdr);
+      const body=document.createElement('div');body.className='week-col-body';
+      APP.tasks.filter(t=>t.dueDate===ds).forEach(t=>{
+        const chip=document.createElement('div');chip.className='week-task-chip'+((['completed','archived'].includes(t.status))?' is-completed':'');
+        const dot=document.createElement('div');const pm=PRIORITY_META[t.priority]||PRIORITY_META.med;
+        dot.style.cssText=`width:6px;height:6px;border-radius:50%;background:${pm.color};flex-shrink:0`;
+        const lbl=document.createElement('span');lbl.textContent=t.title;lbl.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+        chip.appendChild(dot);chip.appendChild(lbl);chip.onclick=()=>{APP.ui.dailyDate=ds;setView('daily');};
+        body.appendChild(chip);
+      });
+      const addLnk=document.createElement('div');addLnk.className='wk-add';addLnk.textContent='+ add';
+      addLnk.onclick=()=>{APP.ui.dailyDate=ds;openTaskModal(null);setTimeout(()=>{document.getElementById('fDueDate').value=ds;},60);};
+      body.appendChild(addLnk);col.appendChild(body);grid.appendChild(col);
+    });
+  }
+
+  // ─── Mini Calendar ──────────────────────────────────────────────────────────
+  function shiftCal(dir){
+    APP.ui.calMonth+=dir;
+    if(APP.ui.calMonth<0){APP.ui.calMonth=11;APP.ui.calYear--;}
+    if(APP.ui.calMonth>11){APP.ui.calMonth=0;APP.ui.calYear++;}
+    renderMiniCal();
+  }
+  function renderMiniCal(){
+    const MONTH_NAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    document.getElementById('calTitle').textContent=`${MONTH_NAMES[APP.ui.calMonth]} ${APP.ui.calYear}`;
+    const grid=document.getElementById('calGrid');grid.innerHTML='';
+    ['M','T','W','T','F','S','S'].forEach(d=>{const el=document.createElement('div');el.className='mini-cal-dow';el.textContent=d;grid.appendChild(el);});
+    const first=new Date(APP.ui.calYear,APP.ui.calMonth,1);
+    const startDow=(first.getDay()+6)%7;
+    const daysInMonth=new Date(APP.ui.calYear,APP.ui.calMonth+1,0).getDate();
+    const prevDays=new Date(APP.ui.calYear,APP.ui.calMonth,0).getDate();
+    const today=todayStr();
+    const density={};
+    APP.tasks.forEach(t=>{if(!t.dueDate)return;if(!density[t.dueDate])density[t.dueDate]={};const sm=STATUS_META[t.status];if(sm)density[t.dueDate][t.status]=(density[t.dueDate][t.status]||0)+1;});
+    for(let i=startDow-1;i>=0;i--){const el=document.createElement('div');el.className='mini-cal-day other-month';el.textContent=prevDays-i;grid.appendChild(el);}
+    for(let d=1;d<=daysInMonth;d++){
+      const ds=`${APP.ui.calYear}-${String(APP.ui.calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const el=document.createElement('div');el.className='mini-cal-day';
+      if(ds===today)el.classList.add('today');if(ds===APP.ui.dailyDate)el.classList.add('selected');
+      el.textContent=d;
+      if(density[ds]){const dotsWrap=document.createElement('div');dotsWrap.className='day-dots';Object.entries(density[ds]).slice(0,3).forEach(([s])=>{const dot=document.createElement('div');dot.className='day-dot';dot.style.background=(STATUS_META[s]||{color:'#999'}).color;dotsWrap.appendChild(dot);});el.appendChild(dotsWrap);}
+      el.onclick=()=>{APP.ui.dailyDate=ds;setView('daily');renderMiniCal();};grid.appendChild(el);
+    }
+    const rem=(7-(startDow+daysInMonth)%7)%7;
+    for(let d=1;d<=rem;d++){const el=document.createElement('div');el.className='mini-cal-day other-month';el.textContent=d;grid.appendChild(el);}
+  }
+
+  function updateWeekLabel(){
+    const days=getWeekDates();const fmt=d=>d.toLocaleDateString('en-SG',{month:'short',day:'numeric'});
+    document.getElementById('weekLabel').textContent=`${fmt(days[0])} – ${fmt(days[6])}`;
+  }
+  function shiftWeek(dir){APP.ui.weekOffset+=dir;updateWeekLabel();if(APP.view==='daily')renderDaily();else renderWeekly();}
+
+  // ─── Team Panel ─────────────────────────────────────────────────────────────
+  function renderTeam(){
+    const wrap=document.getElementById('teamList');
+    if(!APP.team.length){wrap.innerHTML='<div class="no-team">No team members yet.<br>Click + to add one.</div>';return;}
+    wrap.innerHTML='';
+    APP.team.forEach(m=>{
+      const taskCount=APP.tasks.filter(t=>t.assignedTo===m.id).length;
+      const item=document.createElement('div');item.className='team-item'+(APP.filters.assignedTo===m.id?' active-filter':'');
+      const av=buildAvatarEl(m.id,false);
+      const info=document.createElement('div');info.className='team-info';
+      info.innerHTML=`<div class="team-name">${esc(m.name)}</div><div class="team-count">${taskCount} task${taskCount!==1?'s':''}</div>`;
+      const acts=document.createElement('div');acts.className='team-actions';
+      const editB=document.createElement('button');editB.className='team-act-btn';editB.textContent='Edit';editB.onclick=e=>{e.stopPropagation();openTeamModal(m.id);};
+      acts.appendChild(editB);item.appendChild(av);item.appendChild(info);item.appendChild(acts);
+      item.onclick=()=>{APP.filters.assignedTo=APP.filters.assignedTo===m.id?'all':m.id;if(document.getElementById('filterAssignedTo'))document.getElementById('filterAssignedTo').value=APP.filters.assignedTo;render();};
+      wrap.appendChild(item);
+    });
+  }
+
+  // ─── Subtask Editor ─────────────────────────────────────────────────────────
+  function renderSubtaskEditor(){
+    const wrap=document.getElementById('subtaskEditor');wrap.innerHTML='';
+    APP.ui.draftSubtasks.forEach((st,i)=>{
+      const row=document.createElement('div');row.className='subtask-editor-row';
+      const inp=document.createElement('input');inp.type='text';inp.value=st.title;inp.placeholder=`Sub-task ${i+1}`;
+      inp.oninput=e=>{APP.ui.draftSubtasks[i].title=e.target.value;};
+      inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addSubtaskField();}};
+      const rm=document.createElement('button');rm.className='subtask-rm-btn';rm.type='button';rm.textContent='×';rm.onclick=()=>{APP.ui.draftSubtasks.splice(i,1);renderSubtaskEditor();};
+      row.appendChild(inp);row.appendChild(rm);wrap.appendChild(row);
+    });
+  }
+  function addSubtaskField(){
+    APP.ui.draftSubtasks.push({id:uid(),title:'',done:false});renderSubtaskEditor();
+    const rows=document.querySelectorAll('.subtask-editor-row input');if(rows.length)rows[rows.length-1].focus();
+  }
+
+  // ─── Task CRUD ──────────────────────────────────────────────────────────────
+  function cycleStatus(id){
+    const t=APP.tasks.find(x=>x.id===id);if(!t)return;
+    const idx=STATUS_ORDER.indexOf(t.status);const next=STATUS_ORDER[(idx+1)%STATUS_ORDER.length];
+    setStatus(id,next);
+  }
+  function setStatus(id,next){
+    const t=APP.tasks.find(x=>x.id===id);if(!t)return;
+    const prev=t.status;if(prev===next)return;
+    APP.tasks=APP.tasks.map(x=>x.id===id?{...x,status:next,updatedAt:new Date().toISOString()}:x);
+    saveTasks();render();
+    showToast(`Status → ${STATUS_META[next].label}`,4500,{label:'Undo',fn:()=>{
+      APP.tasks=APP.tasks.map(x=>x.id===id?{...x,status:prev,updatedAt:new Date().toISOString()}:x);
+      saveTasks();render();showToast('Reverted');
+    }});
+  }
+  function openStatusPicker(anchor,taskId){
+    closeStatusPicker();
+    const t=APP.tasks.find(x=>x.id===taskId);if(!t)return;
+    const r=anchor.getBoundingClientRect();
+    const pop=document.createElement('div');pop.className='status-picker';pop.id='statusPicker';
+    STATUS_ORDER.forEach(s=>{
+      const sm=STATUS_META[s];const b=document.createElement('button');b.type='button';
+      if(s===t.status)b.classList.add('is-current');
+      b.innerHTML=`<span class="sp-dot" style="background:${sm.color}"></span><span>${sm.label}</span>${s===t.status?'<span class="sp-check">✓</span>':''}`;
+      b.onclick=e=>{e.stopPropagation();setStatus(taskId,s);closeStatusPicker();};
+      pop.appendChild(b);
+    });
+    document.body.appendChild(pop);
+    const w=pop.offsetWidth,h=pop.offsetHeight;
+    let left=r.left,top=r.bottom+6;
+    if(left+w>window.innerWidth-10)left=window.innerWidth-w-10;
+    if(top+h>window.innerHeight-10)top=r.top-h-6;
+    pop.style.left=Math.max(8,left)+'px';pop.style.top=Math.max(8,top)+'px';
+    setTimeout(()=>document.addEventListener('click',_outsideClickStatusPicker),0);
+  }
+  function closeStatusPicker(){
+    const p=document.getElementById('statusPicker');if(p)p.remove();
+    document.removeEventListener('click',_outsideClickStatusPicker);
+  }
+  function _outsideClickStatusPicker(e){
+    if(!e.target.closest('#statusPicker'))closeStatusPicker();
+  }
+  function quickToggleComplete(id){
+    const t=APP.tasks.find(x=>x.id===id);if(!t)return;
+    const next=t.status==='completed'?'todo':'completed';
+    APP.tasks=APP.tasks.map(x=>x.id===id?{...x,status:next,updatedAt:new Date().toISOString()}:x);
+    saveTasks();render();
+  }
+  function toggleSubtask(taskId,subtaskId){
+    APP.tasks=APP.tasks.map(t=>{
+      if(t.id!==taskId)return t;
+      const subtasks=(t.subtasks||[]).map(st=>st.id===subtaskId?{...st,done:!st.done}:st);
+      return{...t,subtasks,updatedAt:new Date().toISOString()};
+    });
+    saveTasks();render();
+  }
+  async function deleteTask(id){
+    const t=APP.tasks.find(x=>x.id===id);if(!t)return;
+    const ok=await customConfirm({title:'Delete task?',message:`“${t.title}” will be removed. You can undo for a few seconds.`,okLabel:'Delete'});
+    if(!ok)return;
+    const idx=APP.tasks.findIndex(x=>x.id===id);const snapshot=APP.tasks[idx];
+    APP.tasks=APP.tasks.filter(x=>x.id!==id);saveTasks();render();
+    showToast('Task deleted',5000,{label:'Undo',fn:()=>{
+      const restored=[...APP.tasks];restored.splice(Math.min(idx,restored.length),0,snapshot);
+      APP.tasks=restored;saveTasks();render();showToast('Task restored');
+    }});
+  }
+  function toggleMoreSection(force){
+    const modal=document.querySelector('#taskModal .modal');
+    const isOpen=modal.classList.contains('more-open');
+    const next=typeof force==='boolean'?force:!isOpen;
+    modal.classList.toggle('more-open',next);
+    const toggle=document.getElementById('moreToggle');
+    if(toggle)toggle.setAttribute('aria-expanded',String(next));
+  }
+
+  function openTaskModal(id){
+    APP.ui.editTaskId=id;
+    const sel=document.getElementById('fAssignedTo');sel.innerHTML='<option value="">— Unassigned —</option>';
+    APP.team.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=m.name;sel.appendChild(o);});
+    const dl=document.getElementById('categoryList');if(dl)dl.innerHTML='';
+    const cats=[...new Set(APP.tasks.map(t=>t.category).filter(Boolean))].sort();
+    if(dl)cats.forEach(c=>{const op=document.createElement('option');op.value=c;dl.appendChild(op);});
+    if(id){
+      const t=APP.tasks.find(x=>x.id===id);
+      document.getElementById('modalTitle').textContent='Edit Task';
+      document.getElementById('fTitle').value=t.title;
+      document.getElementById('fCategory').value=t.category||'';populateCategorySelect(t.category||'');
+      document.getElementById('fSubcategory').value=t.subcategory||'';
+      document.getElementById('fStatus').value=t.status||'todo';
+      document.getElementById('fPriority').value=t.priority||'med';
+      document.getElementById('fAssignedTo').value=t.assignedTo||'';
+      document.getElementById('fDueDate').value=t.dueDate||'';
+      document.getElementById('fStartDate').value=t.startDate||'';
+      document.getElementById('fExpertNeeded').value=t.expertNeeded?'yes':'no';
+      document.getElementById('fBudget').value=t.estimatedBudget||'';
+      document.getElementById('fDriveLink').value=t.driveLink||'';
+      document.getElementById('fNotes').value=t.notes||'';
+      APP.ui.draftSubtasks=(t.subtasks||[]).map(st=>({...st}));
+      // Auto-open "More details" if any optional field has a value
+      const hasMore=!!(t.category||t.subcategory||t.startDate||t.expertNeeded||t.estimatedBudget||t.driveLink);
+      toggleMoreSection(hasMore);
+    } else {
+      document.getElementById('modalTitle').textContent='New Task';
+      ['fTitle','fCategory','fSubcategory','fDriveLink','fNotes'].forEach(id=>document.getElementById(id).value='');populateCategorySelect('');
+      document.getElementById('fStatus').value='todo';document.getElementById('fPriority').value='med';
+      document.getElementById('fAssignedTo').value='';document.getElementById('fExpertNeeded').value='no';
+      document.getElementById('fBudget').value='';
+      document.getElementById('fDueDate').value=APP.view==='daily'?APP.ui.dailyDate:'';
+      document.getElementById('fStartDate').value='';
+      APP.ui.draftSubtasks=[];
+      toggleMoreSection(false);
+    }
+    renderSubtaskEditor();document.getElementById('taskModal').classList.add('open');
+    setTimeout(()=>document.getElementById('fTitle').focus(),60);
+  }
+  function onCategorySelectChange(sel){
+    const val=sel.value;
+    if(val&&val!=='__sep__'){document.getElementById('fCategory').value=val;}
+    sel.value='';
+  }
+  function populateCategorySelect(currentVal){
+    const sel=document.getElementById('fCategorySelect');if(!sel)return;
+    while(sel.firstChild)sel.removeChild(sel.firstChild);
+    const placeholder=document.createElement('option');
+    placeholder.value='';placeholder.textContent='— Quick select —';
+    sel.appendChild(placeholder);
+    const defaults=['Research & Analysis','Content Creation','Admin','Social Media'];
+    const existing=[...new Set(APP.tasks.map(t=>t.category).filter(Boolean))].sort();
+    const customs=existing.filter(c=>!defaults.includes(c));
+    defaults.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+    if(customs.length){
+      const sep=document.createElement('option');sep.disabled=true;sep.value='__sep__';sep.textContent='──────';sel.appendChild(sep);
+      customs.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+    }
+  }
+  function closeTaskModal(){document.getElementById('taskModal').classList.remove('open');APP.ui.editTaskId=null;}
+  function saveTask(){
+    const title=document.getElementById('fTitle').value.trim();
+    if(!title){document.getElementById('fTitle').focus();return;}
+    const subtasks=APP.ui.draftSubtasks.filter(st=>st.title.trim()).map(st=>({...st,title:st.title.trim()}));
+    const now=new Date().toISOString();
+    const task={
+      id:APP.ui.editTaskId||uid(),title,
+      category:document.getElementById('fCategory').value.trim(),
+      subcategory:document.getElementById('fSubcategory').value.trim(),
+      status:document.getElementById('fStatus').value,
+      priority:document.getElementById('fPriority').value,
+      assignedTo:document.getElementById('fAssignedTo').value||null,
+      dueDate:document.getElementById('fDueDate').value||'',
+      startDate:document.getElementById('fStartDate').value||'',
+      expertNeeded:document.getElementById('fExpertNeeded').value==='yes',
+      estimatedBudget:parseFloat(document.getElementById('fBudget').value)||0,
+      driveLink:document.getElementById('fDriveLink').value.trim(),
+      notes:document.getElementById('fNotes').value.trim(),
+      subtasks,createdAt:now,updatedAt:now,
+    };
+    if(APP.ui.editTaskId){const existing=APP.tasks.find(t=>t.id===APP.ui.editTaskId);task.createdAt=existing.createdAt||now;APP.tasks=APP.tasks.map(t=>t.id===APP.ui.editTaskId?task:t);}
+    else APP.tasks.push(task);
+    saveTasks();closeTaskModal();populateFilterDropdowns();render();
+    showToast(APP.ui.editTaskId?'Task updated ✓':'Task added ✓');
+  }
+
+  // ─── Team CRUD ──────────────────────────────────────────────────────────────
+  function openTeamModal(id){
+    APP.ui.editTeamId=id;
+    document.getElementById('teamModalTitle').textContent=id?'Edit Member':'Add Team Member';
+    document.getElementById('teamDeleteBtn').style.display=id?'inline-block':'none';
+    const cr=document.getElementById('teamColorRow');cr.innerHTML='';
+    APP.ui.selTeamColor=id?(APP.team.find(m=>m.id===id)||{color:TEAM_COLORS[0]}).color:TEAM_COLORS[0];
+    TEAM_COLORS.forEach(c=>{
+      const sw=document.createElement('div');sw.className='color-swatch'+(APP.ui.selTeamColor===c?' selected':'');
+      sw.style.background=c;
+      sw.onclick=()=>{APP.ui.selTeamColor=c;document.querySelectorAll('.color-swatch').forEach(s=>s.classList.toggle('selected',s.style.background===c||s.style.background===hexToRgb(c)));};
+      cr.appendChild(sw);
+    });
+    if(id){const m=APP.team.find(x=>x.id===id);document.getElementById('tName').value=m.name;}
+    else document.getElementById('tName').value='';
+    document.getElementById('teamModal').classList.add('open');setTimeout(()=>document.getElementById('tName').focus(),60);
+  }
+  function closeTeamModal(){document.getElementById('teamModal').classList.remove('open');APP.ui.editTeamId=null;}
+  function saveTeamMember(){
+    const name=document.getElementById('tName').value.trim();if(!name){document.getElementById('tName').focus();return;}
+    const member={id:APP.ui.editTeamId||uid(),name,initials:getInitials(name),color:APP.ui.selTeamColor};
+    if(APP.ui.editTeamId)APP.team=APP.team.map(m=>m.id===APP.ui.editTeamId?member:m);else APP.team.push(member);
+    saveTeam();closeTeamModal();populateFilterDropdowns();render();
+    showToast(APP.ui.editTeamId?'Member updated ✓':'Team member added ✓');
+  }
+  async function deleteTeamMember(){
+    const id=APP.ui.editTeamId;if(!id)return;
+    const m=APP.team.find(x=>x.id===id);
+    const affected=APP.tasks.filter(t=>t.assignedTo===id).length;
+    const ok=await customConfirm({
+      title:'Remove team member?',
+      message:`${m?m.name:'This member'} will be removed${affected?` and ${affected} task${affected!==1?'s':''} will be unassigned`:''}.`,
+      okLabel:'Remove'
+    });
+    if(!ok)return;
+    const teamSnap=[...APP.team];const tasksSnap=APP.tasks.map(t=>({...t}));
+    APP.team=APP.team.filter(x=>x.id!==id);
+    APP.tasks=APP.tasks.map(t=>t.assignedTo===id?{...t,assignedTo:null}:t);
+    if(APP.filters.assignedTo===id)APP.filters.assignedTo='all';
+    saveTeam();saveTasks();closeTeamModal();populateFilterDropdowns();render();
+    showToast('Member removed',5000,{label:'Undo',fn:()=>{
+      APP.team=teamSnap;APP.tasks=tasksSnap;saveTeam();saveTasks();populateFilterDropdowns();render();
+    }});
+  }
+
+  // ─── Export ─────────────────────────────────────────────────────────────────
+  let _cachedDirHandle=null;
+  function _openExportDB(){return new Promise((res,rej)=>{const req=indexedDB.open('wmtExportSettings',1);req.onupgradeneeded=e=>e.target.result.createObjectStore('handles');req.onsuccess=e=>res(e.target.result);req.onerror=e=>rej(e.target.error);});}
+  async function _getSavedDirHandle(){try{const db=await _openExportDB();return await new Promise(res=>{const req=db.transaction('handles','readonly').objectStore('handles').get('exportDir');req.onsuccess=()=>res(req.result||null);req.onerror=()=>res(null);});}catch{return null;}}
+  async function _saveDirHandle(handle){try{const db=await _openExportDB();await new Promise(res=>{const tx=db.transaction('handles','readwrite');tx.objectStore('handles').put(handle,'exportDir');tx.oncomplete=res;});}catch{}}
+  async function initExportDir(){if(!('showDirectoryPicker'in window))return;const h=await _getSavedDirHandle();if(!h)return;try{const perm=await h.queryPermission({mode:'readwrite'});if(perm==='granted')_cachedDirHandle=h;}catch{}}
+  async function _writeToFolder(filename,content,mimeType){
+    if('showDirectoryPicker'in window){try{let dh=_cachedDirHandle;if(dh){const p=await dh.queryPermission({mode:'readwrite'});if(p!=='granted'){const g=await dh.requestPermission({mode:'readwrite'});if(g!=='granted')dh=null;}}if(!dh){showToast('Select your save folder — remembered for next time.');dh=await window.showDirectoryPicker({mode:'readwrite'});_cachedDirHandle=dh;await _saveDirHandle(dh);}const fh=await dh.getFileHandle(filename,{create:true});const w=await fh.createWritable();await w.write(content);await w.close();showToast(`Saved: ${filename} ✓`);return;}catch(err){if(err.name==='AbortError')return;showToast('Folder save failed — downloading instead',4000);}}
+    const blob=new Blob([content],{type:mimeType});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();showToast(`Downloaded: ${filename} ✓`);
+  }
+  async function exportJSON(){await _writeToFolder('[WMT] Backup.json',JSON.stringify({exportedAt:new Date().toISOString(),version:2,team:APP.team,tasks:APP.tasks},null,2),'application/json');}
+  async function exportCSV(){
+    const headers=['Task Name','Category','Sub-Category','Status','Priority','Assigned To','Due Date','Start Date','Expert Needed','Est. Budget','Drive Link','Notes','Created At'];
+    const rows=APP.tasks.map(t=>{const m=getMemberById(t.assignedTo);return[t.title,t.category||'',t.subcategory||'',(STATUS_META[t.status]||{label:t.status}).label,(PRIORITY_META[t.priority]||{label:t.priority}).label,m?m.name:'',t.dueDate||'',t.startDate||'',t.expertNeeded?'Yes':'No',t.estimatedBudget||'',t.driveLink||'',t.notes||'',t.createdAt?t.createdAt.split('T')[0]:''].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',');});
+    await _writeToFolder('[WMT] Tasks Export.csv',[headers.map(h=>`"${h}"`).join(','),...rows].join('\r\n'),'text/csv');
+  }
+  function printReport(){window.print();}
+  function toggleExportMenu(){document.getElementById('exportMenu').classList.toggle('open');}
+  function closeExportMenu(){document.getElementById('exportMenu').classList.remove('open');}
+  document.addEventListener('click',e=>{if(!e.target.closest('.export-wrap')&&!e.target.closest('.theme-toggle'))closeExportMenu();});
+
+  function esc(str){if(!str)return'';return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeTaskModal();closeTeamModal();closeExportMenu();closeStatusPicker();if(_confirmPromise)_confirmResolve(false);}
+    if(e.key==='n'&&!e.ctrlKey&&!e.metaKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))openTaskModal(null);
+  });
+
+  // ─── Timeline / Gantt ────────────────────────────────────────────────────────
+  const TL={zoom:'month',offset:0};
+  let _tlDrag=null;
+
+  function tlColW(){return TL.zoom==='week'?56:28;}
+  function tlTotalDays(){return TL.zoom==='week'?28:91;}
+  function tlRangeStart(){
+    const d=new Date();d.setHours(0,0,0,0);
+    d.setDate(d.getDate()+TL.offset-(TL.zoom==='week'?7:14));
+    return d;
+  }
+  function tlAddDays(date,n){const d=new Date(date);d.setDate(d.getDate()+n);return d;}
+  function tlDateStr(d){const y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate();return y+'-'+(m<10?'0'+m:String(m))+'-'+(day<10?'0'+day:String(day));}
+  function tlParseDate(s){if(!s)return null;const[y,m,day]=s.split('-').map(Number);return new Date(y,m-1,day);}
+  function tlDaysBetween(a,b){return Math.round((b-a)/86400000);}
+  function tlMonthLabel(d){return d.toLocaleString('default',{month:'short'})+' '+String(d.getFullYear()).slice(2);}
+
+  function renderTimeline(){
+    const wrap=document.getElementById('timelineView');if(!wrap)return;
+    const colW=tlColW();const totalDays=tlTotalDays();const rStart=tlRangeStart();
+    const today=new Date();today.setHours(0,0,0,0);
+    const todayStr=tlDateStr(today);const totalW=totalDays*colW;
+    const dates=Array.from({length:totalDays},(_,i)=>tlAddDays(rStart,i));
+
+    // Month span labels
+    const monthSpans=[];let curKey=null,curStart=0;
+    dates.forEach((d,i)=>{
+      const key=d.getFullYear()+'-'+d.getMonth();
+      if(key!==curKey){if(curKey!==null)monthSpans.push({label:tlMonthLabel(dates[i-1]),start:curStart,count:i-curStart});curKey=key;curStart=i;}
+    });
+    monthSpans.push({label:tlMonthLabel(dates[dates.length-1]),start:curStart,count:dates.length-curStart});
+
+    const monthsHTML=monthSpans.map(m=>`<div class="tl-month-label" style="width:${m.count*colW}px">${m.label}</div>`).join('');
+    const daysHTML=dates.map(d=>{
+      const dow=['S','M','T','W','T','F','S'][d.getDay()];
+      const isT=tlDateStr(d)===todayStr;const isWE=d.getDay()===0||d.getDay()===6;
+      return`<div class="tl-day-cell${isT?' is-today':''}${isWE?' is-weekend':''}" style="width:${colW}px"><span class="tl-day-dow">${dow}</span><span class="tl-day-num">${d.getDate()}</span></div>`;
+    }).join('');
+
+    const todayOffset=tlDaysBetween(rStart,today);
+    const todayLineHTML=(todayOffset>=0&&todayOffset<totalDays)?`<div class="tl-today-line" style="left:${210+todayOffset*colW+Math.floor(colW/2)}px"></div>`:'';
+
+    function colBgHTML(){return dates.map((d,i)=>{const isT=tlDateStr(d)===todayStr;const isWE=d.getDay()===0||d.getDay()===6;return`<div class="tl-col-bg${isT?' is-today':''}${isWE?' is-weekend':''}" style="left:${i*colW}px;width:${colW}px"></div>`;}).join('');}
+
+    function rowHTML(t){
+      const sm=STATUS_META[t.status]||STATUS_META.todo;const member=getMemberById(t.assignedTo);
+      const avHTML=member?`<span class="avatar-sm" style="background:${member.color};flex-shrink:0">${member.initials}</span>`:'';
+      let barHTML='';
+      if(t.startDate||t.dueDate){
+        const s=t.startDate?tlParseDate(t.startDate):tlParseDate(t.dueDate);
+        const e=t.dueDate?tlParseDate(t.dueDate):tlParseDate(t.startDate);
+        const leftPx=tlDaysBetween(rStart,s)*colW;const widthPx=Math.max(colW,(tlDaysBetween(s,e)+1)*colW);
+        const overdue=e<today&&t.status!=='completed'&&t.status!=='archived';
+        barHTML=`<div class="tl-bar${overdue?' is-overdue':''}" data-id="${t.id}"
+          style="left:${leftPx}px;width:${widthPx}px;background:${sm.color}"
+          onmouseenter="tlTipShow(event,'${t.id}')" onmouseleave="tlTipHide()"
+          onmousedown="tlDragStart(event,'${t.id}','move')">
+          <div class="tl-resize-handle" data-side="start" onmousedown="event.stopPropagation();tlDragStart(event,'${t.id}','start')"></div>
+          <span class="tl-bar-label">${esc(t.title)}</span>
+          <div class="tl-resize-handle" data-side="end" onmousedown="event.stopPropagation();tlDragStart(event,'${t.id}','end')"></div>
+        </div>`;
+      }
+      return`<div class="tl-row"><div class="tl-row-name">${avHTML}<span class="tl-row-name-text">${esc(t.title)}</span><button class="tl-del-btn" title="Delete task" onclick="event.stopPropagation();deleteTask('${t.id}')">&#10005;</button></div><div class="tl-row-track" style="width:${totalW}px">${colBgHTML()}${barHTML}</div></div>`;
+    }
+
+    // *** FIXED: was applyFilters() with no argument — now correctly passes APP.tasks ***
+    const tasks=applyFilters(APP.tasks);
+    const withDates=tasks.filter(t=>t.startDate||t.dueDate);
+    const noDates=tasks.filter(t=>!t.startDate&&!t.dueDate);
+    const rowsHTML=withDates.map(rowHTML).join('');
+    const noDateHTML=noDates.length?`<div class="tl-section-hdr"><span class="tl-section-hdr-label">Unscheduled — drag the bar to set a due date (${noDates.length})</span></div>${noDates.map(t=>{const member=getMemberById(t.assignedTo);const av=member?`<span class="avatar-sm" style="background:${member.color};flex-shrink:0">${member.initials}</span>`:'';const sm=STATUS_META[t.status]||STATUS_META.todo;const ghostLeft=Math.max(0,Math.min(todayOffset,totalDays-2))*colW;return`<div class="tl-row"><div class="tl-row-name">${av}<span class="tl-row-name-text">${esc(t.title)}</span><button class="tl-del-btn" title="Delete task" onclick="event.stopPropagation();deleteTask('${t.id}')">&#10005;</button></div><div class="tl-row-track" style="width:${totalW}px;position:relative">${colBgHTML()}<div class="tl-bar tl-ghost" data-id="${t.id}" style="left:${ghostLeft}px;width:${colW}px;color:${sm.color}" onmouseenter="tlTipShow(event,'${t.id}')" onmouseleave="tlTipHide()" onmousedown="tlDragStart(event,'${t.id}','move')"><span class="tl-bar-label" style="color:${sm.color}">${esc(t.title)}</span></div></div></div>`;}).join('')}`:'';
+
+    wrap.innerHTML=`<div class="tl-outer">
+      <div class="tl-controls">
+        <h2>Timeline</h2>
+        <button class="tl-zoom-btn${TL.zoom==='week'?' active':''}" onclick="TL.zoom='week';renderTimeline()">Week</button>
+        <button class="tl-zoom-btn${TL.zoom==='month'?' active':''}" onclick="TL.zoom='month';renderTimeline()">Month</button>
+        <button class="tl-nav-btn" onclick="TL.offset-=${TL.zoom==='week'?14:30};renderTimeline()">&#8249;</button>
+        <button class="tl-today-btn" onclick="TL.offset=0;renderTimeline()">Today</button>
+        <button class="tl-nav-btn" onclick="TL.offset+=${TL.zoom==='week'?14:30};renderTimeline()">&#8250;</button>
+        <span class="tl-task-count">${withDates.length} task${withDates.length!==1?'s':''} on timeline</span>
+        <span style="font-size:10px;color:var(--muted);margin-left:4px">· drag bars to reschedule · click bar to edit</span>
+      </div>
+      <div class="tl-grid-wrap" id="tlGridWrap">
+        <div style="position:relative">
+          ${todayLineHTML}
+          <div class="tl-head">
+            <div class="tl-head-name">Task</div>
+            <div class="tl-dates-area">
+              <div class="tl-months-row">${monthsHTML}</div>
+              <div class="tl-days-row">${daysHTML}</div>
+            </div>
+          </div>
+          ${!tasks.length?'<div class="tl-empty">No tasks yet — create a task with a start or due date to see it here.</div>':rowsHTML+noDateHTML}
+        </div>
+      </div>
+    </div>
+    <div class="tl-tip" id="tlTip"></div>`;
+
+    requestAnimationFrame(()=>{
+      const gw=document.getElementById('tlGridWrap');if(!gw||todayOffset<0)return;
+      gw.scrollLeft=Math.max(0,todayOffset*colW-160);
+    });
+  }
+
+  // ── Tooltip ──────────────────────────────────────────────────────────────────
+  function tlTipShow(e,id){
+    const t=APP.tasks.find(x=>x.id===id);const tip=document.getElementById('tlTip');if(!t||!tip)return;
+    const sm=STATUS_META[t.status]||STATUS_META.todo;
+    tip.innerHTML=`<div class="tl-tip-title">${esc(t.title)}</div>
+      <div class="tl-tip-row"><span class="tl-tip-dot" style="background:${sm.color}"></span><strong>${sm.label}</strong></div>
+      ${t.startDate?`<div class="tl-tip-row">Start &nbsp;<strong>${t.startDate}</strong></div>`:''}
+      ${t.dueDate?`<div class="tl-tip-row">Due &nbsp;&nbsp;&nbsp;<strong>${t.dueDate}</strong></div>`:''}
+      ${t.category?`<div class="tl-tip-row">Cat &nbsp;&nbsp;&nbsp;<strong>${esc(t.category)}</strong></div>`:''}
+      ${t.assignedTo?`<div class="tl-tip-row">Owner &nbsp;<strong>${getMemberById(t.assignedTo)?.name||''}</strong></div>`:''}
+      <div class="tl-tip-row" style="margin-top:7px;font-size:10px;opacity:.6">Click to edit &middot; drag to reschedule</div>`;
+    tip.style.left=Math.min(e.clientX+16,window.innerWidth-220)+'px';
+    tip.style.top=(e.clientY-10)+'px';tip.classList.add('visible');
+  }
+  function tlTipHide(){const tip=document.getElementById('tlTip');if(tip)tip.classList.remove('visible');}
+
+  // ── Drag & Drop ──────────────────────────────────────────────────────────────
+  function tlDragStart(e,id,type){
+    e.preventDefault();const t=APP.tasks.find(x=>x.id===id);if(!t)return;
+    const _today=new Date();_today.setHours(0,0,0,0);
+    const noDateAnchor=(!t.startDate&&!t.dueDate)?tlDateStr(_today):null;
+    // Capture bar's current pixel position so we can do smooth pixel-level drag
+    const bar=e.target.closest?e.target.closest('.tl-bar'):null;
+    const origLeftPx=bar?parseFloat(bar.style.left)||0:0;
+    const origWidthPx=bar?parseFloat(bar.style.width)||tlColW():tlColW();
+    _tlDrag={id,type,startX:e.clientX,colW:tlColW(),
+      origStart:t.startDate,origEnd:t.dueDate,noDateAnchor,
+      origLeftPx,origWidthPx,moved:false};
+    if(bar)bar.classList.add('is-dragging');
+    tlTipHide();
+    document.addEventListener('mousemove',tlDragMove);document.addEventListener('mouseup',tlDragEnd);
+  }
+  function tlDragMove(e){
+    if(!_tlDrag)return;
+    const dx=e.clientX-_tlDrag.startX; // raw pixels — smooth tracking
+    if(Math.abs(dx)>3)_tlDrag.moved=true;
+    const bar=document.querySelector(`.tl-bar[data-id="${_tlDrag.id}"]`);if(!bar)return;
+    const cw=_tlDrag.colW;
+    if(_tlDrag.type==='move'){
+      bar.style.left=(_tlDrag.origLeftPx+dx)+'px';
+    } else if(_tlDrag.type==='end'){
+      // Right handle: grow/shrink width from the right
+      bar.style.width=(Math.max(cw,_tlDrag.origWidthPx+dx))+'px';
+    } else if(_tlDrag.type==='start'){
+      // Left handle: move left edge, grow/shrink width from the left
+      const newW=Math.max(cw,_tlDrag.origWidthPx-dx);
+      bar.style.left=(_tlDrag.origLeftPx+_tlDrag.origWidthPx-newW)+'px';
+      bar.style.width=newW+'px';
+    }
+  }
+  function tlDragEnd(e){
+    if(!_tlDrag)return;
+    const dx=e.clientX-_tlDrag.startX;
+    const days=Math.round(dx/_tlDrag.colW); // snap to nearest day on release
+    const changed=days!==0||(_tlDrag.noDateAnchor&&_tlDrag.moved);
+    if(changed){
+      APP.tasks=APP.tasks.map(t=>{
+        if(t.id!==_tlDrag.id)return t;
+        let{startDate,dueDate}=t;
+        if(_tlDrag.type==='move'){
+          if(startDate)startDate=tlDateStr(tlAddDays(tlParseDate(startDate),days));
+          if(dueDate)dueDate=tlDateStr(tlAddDays(tlParseDate(dueDate),days));
+          if(!startDate&&!dueDate&&_tlDrag.noDateAnchor){dueDate=tlDateStr(tlAddDays(tlParseDate(_tlDrag.noDateAnchor),days));}
+        } else if(_tlDrag.type==='end'){
+          // Use origEnd if available, else fall back to origStart (task has only startDate)
+          const baseEnd=_tlDrag.origEnd||_tlDrag.origStart;
+          if(baseEnd){
+            const newEnd=tlAddDays(tlParseDate(baseEnd),days);
+            const baseStart=_tlDrag.origStart?tlParseDate(_tlDrag.origStart):tlParseDate(baseEnd);
+            if(newEnd>=baseStart)dueDate=tlDateStr(newEnd);
+          }
+        } else if(_tlDrag.type==='start'){
+          // Use origStart if available, else fall back to origEnd (task has only dueDate)
+          const baseStart=_tlDrag.origStart||_tlDrag.origEnd;
+          if(baseStart){
+            const newStart=tlAddDays(tlParseDate(baseStart),days);
+            const baseEnd=_tlDrag.origEnd?tlParseDate(_tlDrag.origEnd):tlParseDate(baseStart);
+            if(newStart<=baseEnd)startDate=tlDateStr(newStart);
+          }
+        }
+        return{...t,startDate,dueDate,updatedAt:new Date().toISOString()};
+      });
+      saveTasks();showToast('Dates updated ✓');renderTimeline();
+    } else if(_tlDrag.type==='move'&&!_tlDrag.moved){
+      openTaskModal(_tlDrag.id); // plain click → edit
+    } else {
+      renderTimeline(); // snap bar back to exact day boundary
+    }
+    document.querySelectorAll('.tl-bar.is-dragging').forEach(b=>b.classList.remove('is-dragging'));
+    document.removeEventListener('mousemove',tlDragMove);document.removeEventListener('mouseup',tlDragEnd);
+    _tlDrag=null;
+  }
+
+  // ─── Theme Toggle ────────────────────────────────────────────────────────────
+  function applyTheme(dark){
+    document.body.classList.toggle('dark',dark);
+    const icon=document.getElementById('themeIcon');const label=document.getElementById('themeLabel');
+    if(icon)icon.textContent=dark?'🌙':'☀️';if(label)label.textContent=dark?'Dark':'Light';
+  }
+  function toggleTheme(){const isDark=!document.body.classList.contains('dark');localStorage.setItem('wmt_theme',isDark?'dark':'light');applyTheme(isDark);}
+  (function initTheme(){const saved=localStorage.getItem('wmt_theme');if(saved)applyTheme(saved==='dark');else applyTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);})();
+
+  // ─── Boot ────────────────────────────────────────────────────────────────────
+  function _migratePending(){
+    let changed=false;
+    APP.tasks=APP.tasks.map(t=>{if(t.status==='pending'){changed=true;return{...t,status:'inreview'};}return t;});
+    if(changed) saveTasks();
+  }
+  function _boot(){
+    APP.ui.dailyDate=todayStr();
+    migrateFromOldSchema();initExportDir();updateWeekLabel();setView('dashboard');restoreSidebarState();initSidebarDnD();initTimelineTouchEvents();
+  }
+  function _loadFromLS(){
+    APP.tasks=JSON.parse(localStorage.getItem(TASK_KEY)||'[]');
+    APP.team=JSON.parse(localStorage.getItem(TEAM_KEY)||'[]');
+  }
+
+  if(FB_READY){
+    // First fire boots the app; subsequent fires sync changes from other users.
+    let _booted=false;
+    db.ref('/').on('value', snap=>{
+      const d=snap.val()||{};
+      const newTasks=Array.isArray(d.tasks)?d.tasks:[];
+      const newTeam=Array.isArray(d.team)?d.team:[];
+      if(!_booted){
+        APP.tasks=newTasks; APP.team=newTeam;
+        _migratePending(); _boot(); _booted=true;
+      } else {
+        // Only re-render when another user's change arrives
+        if(JSON.stringify(newTasks)!==JSON.stringify(APP.tasks)||
+           JSON.stringify(newTeam)!==JSON.stringify(APP.team)){
+          APP.tasks=newTasks; APP.team=newTeam;
+          populateFilterDropdowns(); render();
+          showToast('Synced ↻');
+        }
+      }
+    }, ()=>{
+      // Firebase read failed — fall back to localStorage
+      _loadFromLS(); _migratePending(); _boot();
+    });
+  } else {
+    _loadFromLS(); _migratePending(); _boot();
+  }
+
+  
+  // ── Mobile sidebar drawer ────────────────────────────────────────────────
+  function toggleSidebar(){
+    const sb = document.querySelector('.sidebar');
+    const ov = document.getElementById('sidebarOverlay');
+    const isOpen = sb.classList.contains('sb-open');
+    if(isOpen) { sb.classList.remove('sb-open'); ov.classList.remove('open'); }
+    else { sb.classList.add('sb-open'); ov.classList.add('open'); }
+  }
+  function closeSidebar(){
+    document.querySelector('.sidebar').classList.remove('sb-open');
+    document.getElementById('sidebarOverlay').classList.remove('open');
+  }
+  // Close sidebar when switching to wide screen
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 900) closeSidebar();
+  });
+
+  // ── Bottom nav active state ───────────────────────────────────────────────
+  function syncBottomNav(v){
+    document.querySelectorAll('#bottomNav .bn-btn').forEach(b=>{
+      b.classList.toggle('active', b.dataset.v === v);
+    });
+  }
+
+  // ── Touch events for timeline bars ───────────────────────────────────────
+  function initTimelineTouchEvents(){
+    const grid = document.getElementById('tlGridWrap');
+    if(!grid) return;
+    grid.addEventListener('touchstart', function(e){
+      const bar = e.target.closest('.tl-bar');
+      if(!bar) return;
+      const resizeR = e.target.closest('.tl-resize-handle[data-side="end"]');
+      const resizeL = e.target.closest('.tl-resize-handle[data-side="start"]');
+      const type = resizeR ? 'end' : resizeL ? 'start' : 'move';
+      const id = bar.dataset.id;
+      if(!id) return;
+      e.preventDefault();
+      const touch = e.touches[0];
+      const synth = { clientX: touch.clientX, clientY: touch.clientY, preventDefault: ()=>{} };
+      tlDragStart(synth, id, type);
+    }, {passive:false});
+
+    grid.addEventListener('touchmove', function(e){
+      if(!_tlDrag) return;
+      e.preventDefault();
+      const touch = e.touches[0];
+      const synth = { clientX: touch.clientX, clientY: touch.clientY };
+      tlDragMove(synth);
+    }, {passive:false});
+
+    grid.addEventListener('touchend', function(e){
+      if(!_tlDrag) return;
+      const touch = e.changedTouches[0];
+      const synth = { clientX: touch.clientX, clientY: touch.clientY };
+      tlDragEnd(synth);
+    });
+  }
+</script>
+
+  <!-- Bottom Navigation Bar (mobile) -->
+  <div class="bottom-nav" id="bottomNav">
+    <button class="bn-btn" data-v="dashboard" onclick="setView('dashboard');closeSidebar()">
+      <span class="bn-icon">&#128202;</span><span class="bn-label">Dash</span>
+    </button>
+    <button class="bn-btn" data-v="tracker" onclick="setView('tracker');closeSidebar()">
+      <span class="bn-icon">&#128203;</span><span class="bn-label">Tracker</span>
+    </button>
+    <button class="bn-btn" data-v="kanban" onclick="setView('kanban');closeSidebar()">
+      <span class="bn-icon">&#128193;</span><span class="bn-label">Kanban</span>
+    </button>
+    <button class="bn-btn" data-v="daily" onclick="setView('daily');closeSidebar()">
+      <span class="bn-icon">&#128197;</span><span class="bn-label">Daily</span>
+    </button>
+    <button class="bn-btn" data-v="weekly" onclick="setView('weekly');closeSidebar()">
+      <span class="bn-icon">&#128467;</span><span class="bn-label">Weekly</span>
+    </button>
+    <button class="bn-btn" data-v="timeline" onclick="setView('timeline');closeSidebar()">
+      <span class="bn-icon">&#128198;</sp
